@@ -1,0 +1,9 @@
+# 확정 판정을 보류한 규칙. 여기에 있으면 검증을 통과했더라도 needs_review 로만 나오고 점수에 들어가지 않는다.
+# 검증 기록(reviews.yaml, validation.yaml)은 고치지 않고 그대로 둔다. 이 파일이 없으면 규칙을 불러오지 않는다.
+# 보류를 풀려면 docs/RULE_VALIDATION.md 에 따라 다시 검증하고, 결정과 근거를 문서에 남긴다.
+holds:
+  EVAL-01:
+    since: "2026-12-02"
+    reason: 실제로 세부기준을 공개했는지 확인하지 않음
+    decided_by: 코디네이터 (작성자 추천)
+    evidence: docs/progress/2026-12-02-eval01-check.md

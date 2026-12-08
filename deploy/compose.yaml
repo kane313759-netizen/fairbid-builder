@@ -1,0 +1,43 @@
+# setup.sh 가 만든 .env 의 DOMAIN 을 쓴다. 밖에는 Caddy(80, 443)만 열리고 앱의 8000번은 열리지 않는다.
+name: fairbid
+services:
+  app:
+    build:
+      context: ..
+      # 실제 서버 묶음(make_real_bundle)에서는 setup.sh 가 Dockerfile.real 로 바꾼다
+      dockerfile: ${DOCKERFILE:-Dockerfile}
+    restart: always
+    environment:
+      ALLOWED_HOSTS: ${DOMAIN:?DOMAIN}
+      TOOL_PROFILE: ${TOOL_PROFILE:-submit}
+      MCP_TRANSPORT: ${MCP_TRANSPORT:-http}
+      # Caddy 가 X-Forwarded-For 를 접속 주소로 덮어쓰므로 맨 앞 주소를 접속자로 믿는다(주소별 속도 제한)
+      TRUST_PROXY: "1"
+      # 아래는 실제 서버에서만 쓴다. 값은 VM 의 deploy/.env 에만 있다
+      MCP_AUTH_TOKEN: ${MCP_AUTH_TOKEN:-}
+      ALLOW_ANONYMOUS: ${ALLOW_ANONYMOUS:-}
+      REPORT_SECRET: ${REPORT_SECRET:-}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+      # 가린 첨부 본문(scripts/build_attach_text.py). VM 의 ATTACH_DIR 폴더에만 있고 이미지·저장소에는 없다(12/5)
+      ATTACH_TEXT_DB: ${ATTACH_TEXT_DB:-}
+    volumes:
+      - ${ATTACH_DIR:-./attach-empty}:/attach:ro
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: ${MEM_LIMIT:-1g}
+  caddy:
+    image: caddy:2.11.9
+    restart: always
+    depends_on: [app]
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  caddy_data:
+  caddy_config:

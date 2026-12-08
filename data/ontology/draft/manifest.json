@@ -1,0 +1,204 @@
+{
+  "corpus_version": "law-2026-12-02c",
+  "db_sha256": "03d9bfe3a8b0425c54ac81df17072018052a1fedabf6cf82eb54718b888fd83b",
+  "inputs_sha256": {
+    "awards.jsonl": "4fa1147d49485e2f33c5b4a363b9ddf1eca4d3ceced969b3c52e233ba07a0a0c",
+    "bid_notices.jsonl": "91a8e238bcecc49999a005f2ae382b3c837a022301ab4022db6f812440568c9a",
+    "doc_bundles.jsonl": "2188af1725a88848467a980d9c9780c99719cadc044088cd395211e44e4ef8dc",
+    "pre_specs.jsonl": "c3057a4bab2a349f3323cc592886df53e1de8aaa17db254a638a98c115afd38f",
+    "target_notices.json": "e4671f29f5c46090d4341a04618035d77461a2913395619c77b0390f4bdf0ac0"
+  },
+  "notes": [
+    "사전규격 중 기관코드를 찾지 못해 이름으로 코드를 만든 기관: 194곳",
+    "공고 차수가 스냅샷에 없어 넣지 않은 낙찰: 1건",
+    "색인한 조항 71616개, 고유 문구 26098개"
+  ],
+  "ontology_version": "onto-3a3ab997d45a",
+  "pending": {
+    "Audit": "2차 규칙 검증 뒤에 채운다(12/2 결정)",
+    "BidRecord": "수집하지 않았다",
+    "Finding": "2차 규칙 검증 뒤에 채운다(12/2 결정)",
+    "ReviewCandidate": "2차 규칙 검증 뒤에 채운다(12/2 결정)",
+    "SpecOpinion": "수집하지 않았다",
+    "about": "2차 규칙 검증 뒤에 채운다(12/2 결정)",
+    "became": "계약과정 자료(D4)를 수집하지 않았다",
+    "has_bid": "수집하지 않았다",
+    "has_finding": "2차 규칙 검증 뒤에 채운다(12/2 결정)",
+    "matches": "2차 규칙 검증 뒤에 채운다(12/2 결정)",
+    "received_opinion": "수집하지 않았다",
+    "similar_to": "링크를 저장하지 않고 3-gram 색인(clause_gram)으로 실행할 때 계산한다(상투 문구 때문에 링크가 폭발하지 않게)"
+  },
+  "query_db_sha256": "3cd83d8ea0facdc25a22f0b7653fb64c5abd76b779afdd61dc08eb7c08dedadd",
+  "rules_version": "rules-1.0",
+  "schema_sha256": "53fb1dfb0feee0f01e7013c9b1bc4f0294ce8294eaba705c607f6edb32dc0b42",
+  "tables": {
+    "clause_gram": {
+      "rows": 1786183,
+      "sha256": "96d2ba993ea4194ed3d7631d98b6d7188ded4de4154a6c7022c490f14f5f8a11"
+    },
+    "clause_text": {
+      "rows": 26098,
+      "sha256": "c060d2d2d5db4b7ea05d0b40c6f54179d2183469ab4619290b08b00c1886a4d6"
+    },
+    "link_about": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "link_became": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "link_cites": {
+      "rows": 106,
+      "sha256": "213885f11502a64f75fdc2208e08ca45b337d04f4a16fb28f4dc222a1ee5827d"
+    },
+    "link_classified_as": {
+      "rows": 55708,
+      "sha256": "d043ad4e72bc521f1b41aace9add7a94723e3c323c3f2518fafdcc84ec1a1d93"
+    },
+    "link_contains": {
+      "rows": 71616,
+      "sha256": "99c3337fc380a6cdeef577915d67b01158030b9019aded18c89bce5cd81db9bc"
+    },
+    "link_contracted_as": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "link_has_bid": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "link_has_document": {
+      "rows": 135115,
+      "sha256": "e8ec888cf566e1d13a2abf129275a56be8d2432e5ba5a2219e7dee5d042a37dd"
+    },
+    "link_has_finding": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "link_interpreted_by": {
+      "rows": 12154,
+      "sha256": "f4c99dbaee72e4dfd48a9d95b461033a3ad2b745fe6e25a1fe59ea586fb51dde"
+    },
+    "link_issued_by": {
+      "rows": 91298,
+      "sha256": "9bd826cc4157effcc841eb0c18ad02974abecce46233877e504136ede579cf14"
+    },
+    "link_matches": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "link_member_of": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "link_part_of": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "link_received_opinion": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "link_requires": {
+      "rows": 39760,
+      "sha256": "7026fb43f3866f16a9201836569853cd81c8f71d7cd34932987eb1b348587e4b"
+    },
+    "link_resulted_in": {
+      "rows": 45785,
+      "sha256": "d2e047579518eee7b5835ed269e44f0c1ed96231dc8f78255618540326d8afae"
+    },
+    "link_round_of": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "link_similar_to": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "link_won_by": {
+      "rows": 27139,
+      "sha256": "99ae8c473727f6c32c93aa37e53943a75bdfb0472c4c69669d35409ffd9c0fd4"
+    },
+    "obj_a_i_flag": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "obj_agency": {
+      "rows": 3734,
+      "sha256": "2dcb24ca8563ed8f399d13b80ebfaa59507b4f7b05c6d4563b763574c7910a1a"
+    },
+    "obj_audit": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "obj_award_result": {
+      "rows": 45785,
+      "sha256": "2a346d92940f65bd33bb279100578d37534c770a17096fdf6813e6ce381bf6f5"
+    },
+    "obj_bid_record": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "obj_brief": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "obj_clause": {
+      "rows": 71616,
+      "sha256": "234375c44d8ceed1ecf361fb0a48273141d0f5f4109e27cc7d9d6fa580c8f668"
+    },
+    "obj_company": {
+      "rows": 6519,
+      "sha256": "464faa4ce4498f657239177ad42b16039437775c723278f5c43fb84f171647af"
+    },
+    "obj_contract": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "obj_document": {
+      "rows": 107624,
+      "sha256": "59ed8771c2bd8f27bb2876f67f7e8fb7d5c7e9cbc3bef426d439b28f6b1e91d0"
+    },
+    "obj_finding": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "obj_interpretation": {
+      "rows": 9959,
+      "sha256": "ca8e3fd03f2203fc0da8740dc5615b9f954973812496d0c0a2e916f26b6f6b1f"
+    },
+    "obj_item": {
+      "rows": 120,
+      "sha256": "dd30dfcba3f42118506ec2339608175bbde379c252915faefa09862dba8c2cf6"
+    },
+    "obj_law_article": {
+      "rows": 7319,
+      "sha256": "2d11bc832d331033a5da08194b71a8b598097d331318b4a33e2bbb0393b17165"
+    },
+    "obj_notice": {
+      "rows": 91298,
+      "sha256": "fdec945554d5d1f7d39449008c3681c5cd6967ba9619031117863ccad82d7d08"
+    },
+    "obj_report": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "obj_requirement": {
+      "rows": 39760,
+      "sha256": "c085b0f10ec078218caae124a6be91bc3e4e5aa9db60a39d3018d6ecc1c394b8"
+    },
+    "obj_review_candidate": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "obj_risk_rule": {
+      "rows": 23,
+      "sha256": "e909bfbffcdc8d5b2dd8bd90c8aa7f3f8dd6d7aa7cf4b0c50d5dab1dda2756c7"
+    },
+    "obj_spec_opinion": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "as_of": "2026-11-30",
+  "files": {
+    "bid_notices.jsonl": {
+      "bytes": 91287380,
+      "rows": 55708,
+      "sha256": "91a8e238bcecc49999a005f2ae382b3c837a022301ab4022db6f812440568c9a"
+    },
+    "pre_specs.jsonl": {
+      "bytes": 21050196,
+      "rows": 35590,
+      "sha256": "c3057a4bab2a349f3323cc592886df53e1de8aaa17db254a638a98c115afd38f"
+    }
+  },
+  "snapshot_id": "draft-2026-11-30",
+  "target_notices_sha256": "c8fef85a164bb0190040f6e30f43e89522747a4b40f429556c2f63ca5f7676c3"
+}

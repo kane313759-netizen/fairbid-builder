@@ -1,0 +1,25 @@
+{
+ "accepted": {
+  "accepted": 2152,
+  "partial": 517,
+  "rejected": 742,
+  "unknown": 3324
+ },
+ "agency_post": 183,
+ "attachment_only": 4966,
+ "in_scope_opinions": 18011,
+ "kept": 6735,
+ "no_issue_sentence": 12,
+ "reply_from_file": 1058,
+ "sha256": "516bd880bba6f5a4ea3ff9729b75a0e004dc6f27488170065ce09a2e5a7b132e",
+ "swcenter_template": 6115,
+ "types": {
+  "SW 절차": 974,
+  "공동계약": 292,
+  "기간": 197,
+  "기타": 2600,
+  "상표·규격": 1285,
+  "참가자격·실적": 1760,
+  "평가": 1426
+ }
+}

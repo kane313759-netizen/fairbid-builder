@@ -1,0 +1,26 @@
+# 이미지에 들어가면 안 되는 것. 실제 서버 이미지는 make_real_bundle 이 만든 묶음(BUNDLE.json 이 있음)에서만 만든다.
+# 저장소에서 바로 빌드하면 data/parsed 에 가리지 않은 첨부 본문이 있으므로 Dockerfile.real 은 BUNDLE.json 이 없으면 실패한다.
+.git
+.gitignore
+.venv
+.pytest_cache
+**/__pycache__
+**/*.pyc
+.env
+.env.*
+deploy/.env
+deploy/.env.*
+dist
+tests
+docs
+scripts
+GEMINI.md
+SPEC.md
+data/raw
+**/api_raw
+**/review
+data/snapshots/past
+data/mining
+data/parsed/analysis
+data/legal_sources/index
+data/legal_sources/raw

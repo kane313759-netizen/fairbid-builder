@@ -1,0 +1,300 @@
+# 규칙의 조문 교차검토 기록 (docs/RULE_VALIDATION.md A). 별도의 새 AI 검토자가 낸 결과를 받은 그대로 저장한다.
+# 손으로 고치지 않는다(scripts/review_rules.py record 로만 쓴다). 규칙, 엔진, 인용 조문의 해시가 지금과 다르면 무효다.
+# 첫 검토(attempt 1)는 data/guidelines/archive/reviews-1.yaml 에 있다. 기존 14개 규칙은 attempt 2 가 마지막이다.
+# 12/2 에 새로 만든 규칙(QUAL-01BS, QUAL-02S, SW-03S, TIME-01S, JOINT-01, TIME-01T, JOINT-02)은 규칙마다 attempt 를 적는다.
+# engine_recheck: true 는 규칙 내용은 그대로이고 엔진만 바뀌어 다시 받은 검토다(3차 기준 3, 2번 제한에 넣지 않는다).
+method: llm_cross_check
+criteria: docs/RULE_VALIDATION.md (148d653)
+attempt: 2
+reviewed_at: '2026-12-02'
+corpus_version: law-2026-12-02c
+reviews:
+  BRAND-01:
+    content_sha256: d2f1dc4c5625a68663a9f29432ea879910878e28a960f6291dc3a58e4162ac78
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 34dd86306dd123399e7568f203540feecac4e03735973e993ae95720d7fed5c1
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: 국가 예규 제5조④5호는 물품 제조·구매 제한경쟁 맥락이나 why_risky에 범위 차이를 명시함. 지방 기준 7)은 공고·설계서·규격서 전반과 수의계약까지 다루고 특별사유 예외가 있어 '특별한 사유 확인'과 맞음. 수정 문구(기능·성능 기준+동등 이상 허용)는 조문 취지와 일치.
+  EVAL-01:
+    content_sha256: 41c9281c815a96464462f9a2dd8bb9c92b527b3220d997ed07011d736d4be20b
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: a0aa9039bc8bfde7d56f5388974b4ddfb740084604f27ea1fc993144551ca526
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: '국가 영 제43조⑦, 지방 영 제43조⑧ 모두 세부기준 열람 의무를 정함. 방위력개선사업 예외와 지방 제44조 적용 불확실성을 why_risky에 적음. ''비공개''가 열람 불가를 뜻하는지 확인하라고 해 과잉 주장 없음. (정규식 메모: 2·4번 패턴은 ''위원|명단|점수|결과'' 제외가 없어 ''세부평가기준 및 평가점수는 비공개'' 류를
+      잡을 수 있음)'
+  EVAL-02:
+    attempt: 1
+    reviewed_at: '2026-12-02'
+    criteria: docs/RULE_VALIDATION.md (b70d26b)
+    content_sha256: 817ef1e9d44e22715e5fbccf59431b6203982d7521b9eb1a0a0082c5e8e5b475
+    engine_sha256: 7458392bce7249637cb02e40f5fa9be4649010db52607bbd8f56e24f3c5fd252
+    cited_sha256: d0a193cac5946483b7a69d5dd65500a78adc527a690e6dad4340292866998341
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: '1) 존재형 규칙으로, 공고 문서가 평가 결과·점수를 공개하지 않는다고 적은 경우를 잡는다. 협상에 의한 계약체결기준 제7조 제10항은 제안서 평가 종료 후 평가위원 명단과 위원별·항목별 평가점수를 공개할 의무를 두고 있어, 비공개 표시와 직접 충돌한다. 제11항의 예외(개인정보·영업비밀·다른 법령상 공개 제한 정보, 취지와 사유 게재)도
+      none_regex와 설명에 반영되어 있다. 2) 조문은 ''각 중앙관서의 장''에게 적용되는 협상계약 기준이다. 규칙은 national 협상계약(is_negotiation)으로 한정하고 수의계약은 제외하며, 설명에 지방계약과 적용 법령이 불확실한 공공기관 공고에는 확정하지 않는다고 분명히 적었다. 3) 숫자나 기간 조건이 없으므로 true. 4)
+      설명은 실명 비공개 단서와 제11항 예외를 정확히 옮겼고, ''확인이 필요하다''로 결론을 낮춰 과잉 주장이 없다. 수정 문구는 공개 수단을 ''전자조달시스템''으로만 적어 조문의 ''또는 발주기관의 정보처리장치''보다 좁지만, 허용된 방법 중 하나이므로 새 문제는 만들지 않는다(조문 표현 그대로 쓰면 더 낫다). 참고: 정규식이 ''타 업체에 평가
+      결과를 공개하지 않는다''나 2단계 기술평가 결과 비공개 같은 다른 맥락의 문장을 잡을 수 있으나, none_regex가 상당 부분 걸러낸다.'
+  JOINT-01:
+    attempt: 2
+    reviewed_at: '2026-12-02'
+    criteria: docs/RULE_VALIDATION.md (b55f7ea)
+    content_sha256: caa73c7d6c375a281beda243709832ed497169858cddf31de922c5f039944e9d
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: de8783332c422de348fbedccc3dee8027a4d26db0819e1e2af218504e90fe4e3
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: '1) 이 규칙은 누락형이 아니라 존재형(presence)이다. 공고에 공동계약 불허 문구가 있는지를 본다. 시행령 제72조 제2항은 경쟁계약에서 부적절한 경우를 빼고는 가능한 한 공동계약으로 하라는 의무를 둔다. 따라서 불허 문구가 이 원칙과 어긋날 수 있다는 탐지 의도를 조문이 직접 다룬다. 2) 조문은 중앙관서의 장 또는 계약담당공무원이
+      경쟁으로 체결하는 계약에 적용되고, 계약 종류는 가리지 않는다. 규칙은 national 전용이고 수의계약을 제외하며(skip_private_contract), 지방계약에는 적용하지 않는다고 why_risky에 적었다. 그래서 범위가 맞는다. 3) 숫자나 기한이 없으므로 true다. 4) why_risky는 ''가능한 한''과 ''부적절 예외''를 그대로
+      살렸고, 위법이라 단정하지 않고 사유 확인이 필요하다고만 한다. 수정 문구도 사유가 없을 때만 허용을 적으라 하고, 불허하려면 먼저 사유의 타당성을 확인하라고 해서 조문보다 더 주장하지 않는다. 참고(통과와 무관): ''단독 입찰만'' 같은 패턴은 유찰·단독응찰을 설명하는 문장에도 걸릴 수 있다. 또 none_regex의 ''부적절''은 불허 사유를
+      적은 공고를 제외하는데, 사유를 ''부적합'' 등 다른 말로 적으면 걸릴 수 있다.'
+  JOINT-02:
+    attempt: 1
+    reviewed_at: '2026-12-02'
+    criteria: docs/RULE_VALIDATION.md (7398eba)
+    content_sha256: 49f9079cf3887cd36633b903720ee107d3b3845245c12696d121f898371b7efd
+    engine_sha256: 7458392bce7249637cb02e40f5fa9be4649010db52607bbd8f56e24f3c5fd252
+    cited_sha256: de8783332c422de348fbedccc3dee8027a4d26db0819e1e2af218504e90fe4e3
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: '1) 국가계약법 시행령 제72조 제2항은 경쟁계약에서 계약의 목적·성질상 부적절한 경우를 빼고는 가능한 한 공동계약으로 하라고 정하므로, 공고문의 공동계약 불허 문구(presence)를 지적하는 근거로 맞다. 다만 조문에는 불허 사유를 공고문에 적으라는 의무가 없으므로 제목의 ''(사유 없음)''은 공고문에 사유가 적혀 있지 않다는 사실
+      설명일 뿐 법적 기재 의무로 읽히면 안 된다. 설명이 위반 단정이 아니라 ''확인이 필요''로 표현해 통과로 보았다. 2) 조문은 중앙관서의 장 등이 경쟁에 의하여 체결하는 계약에 적용되고, 규칙은 national 전용이며 수의계약을 제외하고, 지방계약과 적용 법령이 불확실한 공공기관은 확정하지 않는다고 설명에 적어 범위가 맞다. 3) 숫자·기간 요건이
+      없어 true. 4) 설명은 ''가능한 한''과 ''부적절하다고 인정되는 경우 제외''를 그대로 반영했고, 수정 문구도 사유가 없으면 허용을 적고 불허하려면 사유의 타당성을 확인하라는 수준이라 조문을 넘지 않는다. 참고: none_regex의 ''위해|위하여|승인|중복'' 등은 매우 넓어 사유와 무관한 문장에서도 규칙이 꺼질 수 있다(통과 여부와 무관).'
+  JOINT-03:
+    attempt: 1
+    reviewed_at: '2026-12-02'
+    criteria: docs/RULE_VALIDATION.md (bd3368f)
+    content_sha256: 884bf9038232f29ca3cbee6cbf6b6270301155391a70fb73abd3fd5c7fa12335
+    engine_sha256: 7458392bce7249637cb02e40f5fa9be4649010db52607bbd8f56e24f3c5fd252
+    cited_sha256: de8783332c422de348fbedccc3dee8027a4d26db0819e1e2af218504e90fe4e3
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: 1) 시행령 제72조 제2항은 경쟁계약에서 목적·성질상 부적절한 경우를 빼고 가능한 한 공동계약에 의하도록 정하므로, 공고에서 공동계약을 허용하지 않는 상황(presence형)을 직접 다룬다. 다만 조문에는 불허 사유를 공고문에 적으라는 의무가 없다. 그래서 '사유 없음'은 위반 근거가 아니고 확인할 단서일 뿐이며, why_risky도 '확인이
+      필요하다'고만 적어 이 점과 맞다. 2) 조문은 국가계약이면서 경쟁에 의한 계약에 적용된다. 규칙은 regimes national, skip_private_contract로 수의계약을 제외하고, 지방계약과 적용 법령이 불확실한 기관은 확정하지 않는다고 설명에 밝혀 범위가 맞는다. 3) 숫자·기간 조건이 없으므로 true다. 4) why_risky는
+      '가능한 한'과 '부적절하다고 인정되는 경우를 제외' 문구를 그대로 살렸고 위반이라고 단정하지 않는다. 수정 문구도 사유가 없을 때 허용을 명시하고, 불허하려면 사유가 타당한지 확인하라는 수준이라 조문을 넘지 않는다. 제목의 '(문서에 사유 없음)'은 탐지 결과를 사실대로 적은 것이지 법적 의무를 주장하는 것으로 보기 어렵다. 다만 사유 기재가 의무라는
+      오해를 피하려면 표현을 다듬을 여지가 있다. 참고로 none_regex의 '위해|사유|고려' 같은 넓은 단어는 무관한 문장 때문에 탐지를 놓칠 수 있다(판정과 무관).
+  QUAL-01:
+    content_sha256: a5ba82df1ead017f124e7aeaf8e689b229953996581ccab584e35f8972a43b86
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 77581f624b2ae0ebec6d407b6a9144c420bd0200ee1491e91be3e1c7614e1743
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: false
+    notes: 핵심 판정(실적금액 > 추정가격)은 국가 규칙 제25조②1호나목·지방 규칙 제25조②1호나목의 '1배 이내'와 맞고 경계(초과)도 맞음. 그러나 수정 문구 중 'budget < 고시금액이면 실적 요건을 두지 않는다'는 예규 제5조①단서상 제조·용역(국가)에만 근거가 있고, 공사나 지방계약에는 인용 조문상 그런 금지가 없음. 고시금액 2.3억도
+      물품·용역 기준이라 공사에 적용하면 틀림. 규칙에 계약종류·국가 한정 조건이 보이지 않아 수정 문구가 조문보다 넓게 주장할 수 있음. 지방계약에 3분의 1 한도를 쓰는 것도 지방 조문 근거는 아님(행안부 금액 미인용).
+  QUAL-01B:
+    content_sha256: 13b97ac3452a625b7b87d976d00d0c3316de61023b9fb87025abc8e5b1cd941f
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 8c8c655c32dca41ed9b53826db5270d9a7658110661271daedea2eceddf782b8
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: false
+      thresholds_correct: true
+      no_overclaim: true
+    notes: 3분의 1 원칙·최대 1배·고시금액 이상 조건은 예규 제5조①과 맞고 경계(3분의1 초과, 1배 이하, 고시금액 이상)도 맞음. 다만 3분의 1 원칙은 제조·용역에만 해당하는데 규칙 정의에 계약종류(공사 제외) 조건이 보이지 않고, why_risky도 '용역은'이라고만 할 뿐 공사에 적용하지 않는다는 점을 분명히 하지 않음. 엔진이 공사 공고에
+      적용하면 근거 없는 지적이 됨.
+  QUAL-01BS:
+    attempt: 1
+    reviewed_at: '2026-12-02'
+    criteria: docs/RULE_VALIDATION.md (fa9af4e)
+    content_sha256: 2733048bc88a50cad603db9fd34539a94d3a2c38dd5c0cdaf74e4a199d06be5f
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 8c8c655c32dca41ed9b53826db5270d9a7658110661271daedea2eceddf782b8
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: '집행기준 제5조제1항(용역은 3분의 1배 이내 원칙, 필요 인정 시 최대 1배)과 시행규칙 제25조제2항(고시금액 이상 용역만, 1배 이내, 규모·양 기준 우선)이 패턴을 직접 다룬다. 국가·용역·수의계약 제외 범위 일치. amount > 1/3, amount <= 추정가격, 추정가격 >= 고시금액(2.3억, 2023년 이전 공고는 2.2억)
+      조건이 조문과 맞고 1배 초과는 QUAL-01이 맡는 구조. 수정 문구는 단일 계약(과거 1건)·3분의 1·규모양 우선 원칙을 반영해 새 문제 없음. 장기계속계약은 총실적 기준이라는 점은 ''단일 계약 기준'' 문구와 약간 어긋날 수 있으나 경미. 정규식 참고: any_regex ''실적'' 하나뿐이라 참가자격 문맥 판별 정확도에 의존.'
+  QUAL-02:
+    content_sha256: 363739725978347588a40ebd7cd602ace7ea9874c79a5c1534c3c68cdfbd9d24
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 7404f8208d0cccc27b5c569a97372b3061b8ea55357f90c032bc6c451317f8ff
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: false
+      thresholds_correct: true
+      no_overclaim: true
+    notes: '예규 제5조①단서(고시금액 미만 제조·용역은 실적 제한 금지)와 내용·비교방향(미만)·고시금액(2.3억, 2025-01-01 및 2026-01-08 고시)이 맞음. 그러나 규칙 정의에 용역(제조) 한정 조건이 보이지 않아 공사 공고(공사에는 이 금지 없음)에 적용될 수 있음. 제목·설명은 ''용역''이라 적지만 적용 조건으로 확인되지 않음.
+      (정규식 메모: 실적 유무 외 실적 ''평가''형 문장은 context로 걸러지는지 실측 필요)'
+  QUAL-02S:
+    attempt: 1
+    reviewed_at: '2026-12-02'
+    criteria: docs/RULE_VALIDATION.md (fa9af4e)
+    content_sha256: c4c4dc1d578c18f36764e2cc98b0f70253b1b5730cf0d6e50ebd930a5ee71af4
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 7404f8208d0cccc27b5c569a97372b3061b8ea55357f90c032bc6c451317f8ff
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: '집행기준 제5조제1항 단서(추정가격 고시금액 미만 용역은 실적으로 참가자격 제한 금지)를 그대로 다룬다. 국가계약·용역 범위 일치, budget_krw(부가세 제외 추정가격) < 고시금액 비교 방향과 금액 맞음. 수정 문구 ''수행실적 요건을 두지 않는다''는 조문과 일치. 설명은 ''소지''와 확인 필요로 표현해 과잉 주장 없음. 정규식
+      참고: ''실적…있는''이 평가·가점 문장이나 실적증명 제출 안내를 잡을 수 있으나 qualification 문맥 필터에 의존.'
+  QUAL-03:
+    content_sha256: 2903a042838018d55e88aa1141a51f3074ea98b793037d0fc7fd37cb7fbbe54f
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 0e860edff0e714b52ccf82fdf174df809a6e83d0e8d4b99e1aef99268975d065
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: '국가 규칙 제25조⑤·예규 제5조④1호(중복제한 금지, 6호 지역+2호 예외), 지방 기준 제4장 제3절(동일실적+지역 중복 금지, 특수공사 예외)이 실적+지역 동시 제한을 직접 다룸. 예외 여부 확인을 why_risky에 적음. 수정 문구도 조문과 맞음. (정규식 메모: 본점 소재지 문구가 지역제한이 아닌 서류 안내 문장일 때 짝으로 잡힐
+      수 있음)'
+  QUAL-04:
+    content_sha256: 31aafd30efd04453e4d7779dd67e0bc23277583aecf7caa3b5457236fe1dd3e2
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 8c885bf5aaa98844168209cc4ab316c4aeeb526e93e8003c5083abea6b071864
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: '예규 제5조④3호, 지방 기준 7.나.1)5)가 특정기관 발주 실적만 인정하는 경우를 금지. 수정 문구(발주처 구분 없이 인정, 국가 고시금액 미만 용역 실적 제한 없음)도 조문과 맞음. (정규식 메모: ''만''·''한정'' 같은 배타 표현 없이 ''공공기관 발주 실적이 있는''만으로 걸려, 민간 실적을 다른 문장에서 인정하는 경우 오탐
+      가능)'
+  QUAL-05:
+    content_sha256: 8a6852229a24cc7e8a913d51fa2589257462218f2d3ca74dafd52bc1387048c0
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: d1ef0a0a7983e3225b7dd1c89c0821cb4166d80fcb73fe7cd83f2f857626b0ab
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: 예규 제5조④2호와 지방 기준 7.나.1)6)이 특정 명칭 실적 제한을 직접 금지. 국가는 유사 실적, 지방은 동일 실적이라는 차이를 why_risky·수정 문구에 반영함.
+  SW-01:
+    content_sha256: b9c0c377bb99c0c180bf0ab7b8a20685a9a4832b8c36e73a3849da932d525304
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: c9fb8e980d47f39e73709984fe44cc8465f72e3da65b73f23076930994dae768
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: '지침 제3조②가 입찰공고문 또는 제안요청서에 하한제도 적용 여부(근거 포함) 명시 의무를 정해 누락형 요건 충족. 의무가 제1항(하한 적용) 연계라는 점은 why_risky의 ''하한제도를 적용하는 사업인지 확인''으로 처리. (정규식 메모: ''직접생산확인'', ''소기업 확인서'', ''중소기업자간 경쟁'' 등 하한제도 명시가 아닌 문구로도
+      통과해 누락을 놓칠 수 있음. 인용 조문이 중복 수록됨)'
+  SW-02:
+    content_sha256: 909a8cb37f479bd42269923afe03485f2127f4e15742133da6ab176444d59469
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 3b16f82090cee46b3c165b62bb1367e89747ef305e082ac2a36a7c9071ad8c14
+    checklist:
+      article_addresses_pattern: false
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: 누락형인데 법 제50조①은 과업심의위원회 설치·심의 의무만 정하고 공고문·제안요청서에 적으라는 의무가 없음(why_risky도 이를 인정). 지침 기준상 누락형 근거로 부족. 설명·수정 문구('실제로 심의를 마친 경우에만')는 과잉 주장 없음.
+  SW-03:
+    content_sha256: 0a5a4c4a5020077740bc9b7443849956c968a109e960b7916707d275b71b25dc
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 7d3d332264d9da1055091e605e4d51b9bedd92971aeec7c0c7a55fbe0a0b3289
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: false
+    notes: '지침 제7조①②⑧이 총사업규모(추정가격+부가세) 3억 이상 사업의 구매계획을 입찰공고문에 명시하도록 정함. 272,727,273원(3억/1.1 올림) 적용·3억 이상 확정 구분은 맞음. 그러나 why_risky의 ''추정가격만으로도 총사업규모가 3억 원 이상인데''는 272,727,273~299,999,999원 구간(확인 필요로 가는 경우)에서는
+      사실이 아님. 문구를 구간에 따라 나누거나 ''부가세 포함 시 3억 이상으로 추정''으로 고쳐야 함. (정규식 메모: ''분리 발주''·''직접 구매''는 다른 맥락 문구로도 통과 가능)'
+  SW-03S:
+    attempt: 2
+    reviewed_at: '2026-12-02'
+    criteria: docs/RULE_VALIDATION.md (6ea2f2b)
+    content_sha256: 66f85c77a05dd47ae0b7ddc1fc1ae455634271bfb7a6538df045e768319d18f9
+    engine_sha256: 97aba01ee9f046603290e7fa4a678a818cd07887e35c7ddf2fb9034e2772c7c5
+    cited_sha256: 7d3d332264d9da1055091e605e4d51b9bedd92971aeec7c0c7a55fbe0a0b3289
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: '1) 지침 제7조제8항은 국가기관등의 장이 제1항 사업(총사업규모 3억원 이상 SW사업)을 발주할 때 별지 제2호서식 직접구매 대상 상용SW 구매계획을 발주계획서와 입찰공고문에 ''명시하여야'' 한다고 정하고 있다. 공고 문서에 적으라는 의무이므로 누락형 규칙의 근거로 충분하다. 2) 적용 주체는 지침 제2조와 소프트웨어 진흥법 제21조제4항의
+      ''국가기관등'' 정의(국가·지자체·투자·출연기관)에 맞고, 지방도 포함된다(local true). state_organ_rule로 기관 확인을 요구하고, is_sw_project 조건을 두며, 법상 SW사업 해당 여부를 확인하라고 설명에 적었다. 수의계약을 제외한 것은 조문이 입찰공고문을 전제로 하므로 무리가 없다. 다만 ''국가기관등'' 정의를
+      품질인증 조항(제21조제4항)에서 인용한 점은 어색하고, 같은 인용이 두 번 중복되어 있다. 판정에는 영향이 없다. 3) 제7조제2항에 따라 총사업규모는 추정가격에 부가세를 더한 금액이다. applies_when 272,727,273원 x 1.1 = 3억 원 이상이 되는 경계가 맞고(272,727,272원이면 3억 원 미만), 확정은 추정가격만으로
+      3억 원 이상일 때만 내므로 보수적이고 정확하다. 비교 방향(이상)도 조문과 같다. 4) 제목이 ''확인 필요''이고 severity LOW이며, 설명과 수정 문구는 제8항 문언(구매계획 작성, 발주계획서·입찰공고문 명시)을 넘지 않는다. 대상 품목이 없을 때의 기재 방법은 ''서식에서 확인''으로 유보적으로 적었다. 참고: doc_kinds에 rfp가
+      들어 있어 제안요청서에만 적힌 경우도 통과시키는데, 조문은 입찰공고문 명시를 요구하므로 그만큼 탐지가 관대해진다(과잉 주장은 아님). 정규식 ''직접\s*구매'', ''분리\s*발주''는 상용SW와 무관한 문장도 잡아 누락을 놓칠 수 있다.'
+    engine_recheck: true
+  SW-04:
+    content_sha256: 853cbd2b1d8e2be3b3e31179d5707abfe24d42782a92b90dd3260283eb4aec51
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 2dc61cea865216fc95411bf1292b2875365763882e2263cebef8e5e8e5d5158e
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: 지침 제14조①(유지·관리 제외 SW사업의 작업장소 협의 시 계약상대자 제시 장소 우선 검토)과 applies_when(유지보수 제외)이 맞음. why_risky가 상주 요구 자체를 금지하지 않는다고 명시하고 수정 문구도 조문 문언 그대로라 과잉 없음.
+  TIME-01:
+    content_sha256: f5349bdfc315d4d8951780bd45b6e8f1237adc00e3c8f200f486c5231d1133fc
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 2aef2acf677ce54a86a5dc810bef3f3cc87b2e376f947831bfa5d48dd606a8bb
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: false
+      no_overclaim: false
+    notes: 국가·지방 영 제35조가 공고기간을 직접 정함. 다만 규칙에 required_days 표가 없어 계약방식·금액별 일수(국가 협상 40/10일, 지방 협상 10/20/40일, 공사 7/15/30/40일 등)를 검증할 수 없음. 특히 지방 제35조③의 '고시금액'(공사)은 제공된 고시(물품·용역 2.3억, 국가)로 판단할 수 없음. 또 수정 문구는
+      '마감일 전날부터 계산'으로만 적어 현장설명을 하는 공사(현장설명일 기준, PQ 30일)와 지방 규격·기술입찰(규격·기술입찰서 마감일) 경우에 맞지 않을 수 있음.
+  TIME-01S:
+    attempt: 1
+    reviewed_at: '2026-12-02'
+    criteria: docs/RULE_VALIDATION.md (fa9af4e)
+    content_sha256: fd4387ee817bc9a34f639ed6b7ed234dc726e1da668db0693a2c00da1559e36c
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 83d2bb8c5aa64df6dd4c1141f0560adf3f3518ed25b200cd8265b2e441beca59
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: '엔진 표가 국가 시행령 제35조제1·4·5항(7일/5일, 협상 40일·고시금액 미만 또는 단축사유 10일)과 지방 시행령 제35조제1·4·5·6항(7일/5일, 협상 1억 미만 10일·10억 미만 20일·10억 이상 40일, 단축사유 10일)과 일치. 경쟁적 대화·규격·기술입찰은 판단 제외로 충돌 없음, citations_local 있음.
+      수정 문구는 단축 전 기간을 제시하고 단축은 사유 확인 시에만 적용하도록 해 과잉 없음. 참고: notice_days가 ''마감일-공고일'' 날짜 차이여야 ''전날부터 기산 N일 전''과 정확히 맞는다(포함 계산이면 하루 느슨해짐). 국가 제35조제2항(현장설명 실시 시 기산점)은 다루지 않으나 용역에서는 드묾.'
+  TIME-01T:
+    attempt: 1
+    reviewed_at: '2026-12-02'
+    criteria: docs/RULE_VALIDATION.md (7398eba)
+    content_sha256: 187041d6fea85cb28f315e2fe6f6c2f7125db7a5a6dfeeec46cce5df6a2855cd
+    engine_sha256: 7458392bce7249637cb02e40f5fa9be4649010db52607bbd8f56e24f3c5fd252
+    cited_sha256: 83d2bb8c5aa64df6dd4c1141f0560adf3f3518ed25b200cd8265b2e441beca59
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: '1) 국가·지방 시행령 제35조 제1·4·5항(지방은 제6항 포함)은 입찰공고의 최소 시기를 직접 정하므로, 공고기간이 짧은 공고를 잡는 규칙의 근거로 맞다(누락형이 아니라 메타데이터 비교형). 2) 대상을 용역으로 한정해 공사 전용 규정(제2·3항)을 빼고, 수의계약·지명경쟁·국제입찰(특례 적용)·경쟁적 대화·규격·기술입찰·변경공고는 판단하지
+      않는다. 협상계약은 제안서 제출마감일 기준이라는 점, 국가는 고시금액, 지방은 금액 구간으로 나눈다는 점이 조문과 맞고, 이런 제외 사항이 why_risky에 적혀 있다. 3) 7일/5일(제4항 사유), 국가 협상 40일·10일(고시금액 미만 또는 제4항 사유), 지방 협상 1억 미만 10일, 1억~10억 미만 20일, 10억 이상 40일, 지방 협상
+      긴급 10일(제6항)이 모두 조문과 일치한다. 고시금액은 공고일에 시행 중인 고시 기준이며 2023년 2.2억, 2025·2026년 2.3억(물품 및 용역)으로 맞다. 고시금액 ''미만''일 때 10일로 보는 비교 방향과 지방 구간 경계(이상/미만)도 맞다. ''전날부터 기산하여 N일 전''을 날짜 차이로 셀 때 경계를 하루 느슨하게 볼 가능성은 있지만,
+      그 경우에도 덜 잡는 쪽(보수적)이라 오탐을 만들지 않는다. 늦은 제출 마감일을 쓰는 것도 보수적이다. 4) 설명은 ''짧을 수 있다''고 쓰고 법정 단축 사유를 확인하라고 하며, 수정 문구는 단축하지 않은 기간을 기본으로 두고 단축 사유가 확인될 때만 단축 기간을 쓰라고 해서 조문보다 더 많이 주장하지 않는다. 참고: why_risky와 제목은 ''기준이
+      40일인 경우 판단하지 않는다''고 하지만, 국가 협상(고시금액 이상)에 긴급·재공고 표시가 있으면 required_days가 10이라 실제로는 판단한다. 이 경우 10일 기준은 조문에 맞으므로 문구만 조금 다듬으면 된다(과잉 주장은 아님). ''이전 공고번호''만 보고 재공고로 보면 변경공고와 섞일 수 있으니 실제 공고로 확인하기를 권한다.'
+  TIME-02:
+    content_sha256: d048cd2f7103047b73977361c7f6621c3e1376dfa3aa68e4550127b4fb068bc2
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 2f764039249a108810a5d03726d67ea0e36c12fe731f1671c413fd2ab6eadcbd
+    checklist:
+      article_addresses_pattern: true
+      scope_matches: true
+      thresholds_correct: true
+      no_overclaim: true
+    notes: 지침 제10조①(SW 개발사업 적정 사업기간 산정 의무)과 제10조④(공고문·제안요청서 등에 명시 및 종합 산정서 첨부 의무)를 함께 보면 누락형 근거가 있음. applies_when(SW 개발사업)과 범위 일치. 수정 문구는 실제 산정한 경우로 한정해 과잉 없음.

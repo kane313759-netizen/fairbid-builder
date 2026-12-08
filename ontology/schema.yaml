@@ -1,0 +1,372 @@
+# FairBid 온톨로지 단일 정의 (docs/ONTOLOGY.md, SPEC §16.2·§16.5·§16.7)
+# 여기서 DuckDB DDL, 객체 모델, 링크 레지스트리, Tool 8 뷰 설명을 생성한다(AT-30).
+# 타입: str int bool date datetime decimal json list[str] 또는 enums 이름. 끝의 ? = null 허용.
+# kind: stored(테이블 있음) | virtual(테이블 없음) | derived(액션·사전 계산 결과)
+schema_version: onto-schema-1
+
+enums:
+  Stage: [pre_spec, bid]
+  ContractMethod: [negotiation, lowest_price, qualification, unknown]
+  LawRegime: [national, local]
+  AgencyType: [central, local, public_corp, other]
+  ItemKeywordGroup: [ai, data, sw, other]
+  ItemGroupCode: [ai, data, sw]
+  BudgetBasis: [presumed_price, assigned_vat_incl_est]
+  FileType: [hwpx, pdf, hwp, docx, hwpml, xlsx, pptx, other]   # 12/2: 실제 첨부 형식 추가, 그 밖은 other
+  DocKind: [notice, rfp, sow, eval_criteria, special_terms, other]
+  ParseStatus: [full, partial, failed]
+  RiskCategory: [BRAND_OR_SPEC_BIAS, EXCESSIVE_QUALIFICATION, UNREALISTIC_TIMELINE, AMBIGUOUS_EVALUATION, SW_PROCEDURE]
+  OpinionCategory: [BRAND_OR_SPEC_BIAS, EXCESSIVE_QUALIFICATION, UNREALISTIC_TIMELINE, AMBIGUOUS_EVALUATION, SW_PROCEDURE, other]
+  Severity: [HIGH, MEDIUM, LOW]
+  RuleStatus: [verified, unverified]
+  LawDocKind: [law, admrul]
+  ArticleRegime: [national, local, sw]
+  InterpretationKind: [precedent, moleg_interp, pps_interp, bai_consult]
+  AwardStatus: [AWARDED, FAILED, UNKNOWN]
+  RequirementKind: [experience_amount, experience_count, certification, headcount, region, industry]
+  Resolution: [accepted, partial, rejected, unknown]
+  LinkMatch: [cited_article]
+
+objects:
+  Notice:
+    kind: stored
+    pk: notice_no
+    description: 공고. {bidNtceNo}-{bidNtceOrd}, 사전규격은 PS-{bfSpecRgstNo}
+    properties:
+      notice_no: str
+      stage: Stage
+      title: str
+      budget_krw: int?
+      budget_basis: BudgetBasis?
+      notice_date: date
+      deadline: datetime?
+      contract_method: ContractMethod
+      notice_group: str            # befBidBbancNo 를 거슬러 올라간 첫 공고번호
+      is_latest: bool              # 같은 공고번호의 마지막 차수
+      is_reannounce: bool          # befBidBbancNo 있음
+      notice_agency_code: str?     # 공고기관. issued_by 는 수요기관 우선
+      sw_separate_order: bool?
+      doc_urls: list[str]
+      docs_collected: bool
+      sector: str
+      item_group: ItemKeywordGroup?  # 공고명·분류로 정한 AI·데이터·SW 묶음 (target_notices, 12/2)
+      law_regime: LawRegime
+  Agency:
+    kind: stored
+    pk: agency_code
+    description: 기관 (수요기관 우선)
+    properties:
+      agency_code: str
+      name: str
+      agency_type: AgencyType
+      region: str?                 # 시·도. Tool 2 region 필터용
+  Item:
+    kind: stored
+    pk: item_code
+    description: 품목 (공공조달 분류)
+    properties:
+      item_code: str
+      name: str
+      keyword_group: ItemKeywordGroup
+  Document:
+    kind: stored
+    pk: doc_id
+    description: 첨부문서. doc_id 는 파일 sha256
+    properties:
+      doc_id: str
+      url: str?                     # 첨부 주소와 파일을 이름으로 맞춘 뒤 채운다(12/2)
+      file_name: str                # 사람 이름이 있을 수 있어 '공고문.hwp' 처럼 종류와 형식만 남긴다
+      file_type: FileType
+      doc_kind: DocKind
+      pages: int?
+      parse_status: ParseStatus
+  Clause:
+    kind: stored
+    pk: clause_id
+    description: 조항. {doc_id}:{page 또는 0}:{seq}, 가상 루트는 {doc_id}:root
+    text_pool: clause_text_pool    # text·norm_text 는 text_hash 로 참조하고 뷰에서 합친다
+    properties:
+      clause_id: str
+      page: int?
+      section_label: str
+      is_virtual_root: bool
+      doc_kind: DocKind
+      text_hash: str?              # 가상 루트는 null
+      text: str?
+      norm_text: str?
+      shingles: int
+  RiskRule:
+    kind: stored
+    pk: rule_id
+    description: 위험규칙 (rules.yaml + sectors/*.yaml)
+    properties:
+      rule_id: str
+      category: RiskCategory
+      severity: Severity
+      status: RuleStatus
+      sector: str
+  LawArticle:
+    kind: stored
+    pk: chunk_id
+    description: 법령·행정규칙 조문 청크
+    properties:
+      chunk_id: str
+      law_name: str
+      article_label: str
+      raw_text: str
+      effective_date: date
+      url: str
+      doc_kind: LawDocKind
+      regime: ArticleRegime
+  Interpretation:
+    kind: stored
+    pk: interp_id
+    description: 해석 자료 (법적 판단 근거 아님)
+    properties:
+      interp_id: str
+      kind: InterpretationKind
+      title: str
+      decided_at: date?
+      case_no: str?
+      raw_text: str
+      url: str
+  AwardResult:
+    kind: stored
+    pk: award_id
+    description: "낙찰결과. {notice_no}:{bidClsfcNo}. FAILED 는 재공고로 확인된 건만(하한값)"
+    properties:
+      award_id: str
+      status: AwardStatus
+      participants: int?
+      award_rate_pct: decimal?
+      award_amount_krw: int?
+      opened_at: datetime?
+      private_contract: bool?      # 수의계약 낙찰 (FAILED 는 null). Tool 2 표본 구분용 (12/2)
+      after_competition: bool?     # 같은 사업의 경쟁입찰 공고 뒤에 수의계약으로 낙찰됨 (12/2)
+  Requirement:
+    kind: stored
+    pk: req_id
+    description: "자격요건. {clause_id}:{seq}"
+    properties:
+      req_id: str
+      kind: RequirementKind
+      value: json
+      mandatory: bool?
+  SpecOpinion:
+    kind: stored
+    pk: opinion_id
+    description: 사전규격 의견. 원문·작성자는 적재하지 않는다
+    properties:
+      opinion_id: str
+      submitted_at: date
+      opinion_type: str
+      category: OpinionCategory
+      resolution: Resolution
+  BidRecord:
+    kind: stored
+    pk: bid_id
+    description: 투찰. 공고번호 + 업체 해시
+    properties:
+      bid_id: str
+      bid_rate_pct: decimal?
+      is_winner: bool
+  Company:
+    kind: stored
+    pk: company_id
+    description: 업체. company_id 는 사업자번호(없으면 정규화 이름)의 해시
+    properties:
+      company_id: str
+      name: str
+
+  ItemGroup:
+    kind: virtual
+    pk: group_code
+    description: 품목군. Item.baseline 집계의 참조 대상
+    properties:
+      group_code: ItemGroupCode
+      name: str
+      baseline: json
+
+  Program:
+    kind: virtual
+    pk: program_key
+    description: 사업(12/6). 같은 기관이 연도만 바꿔 다시 내는 공고를 한 사업으로 묶는다. 서버가 공고 목록에서 코드로 묶는다
+    properties:
+      program_key: str
+      agency_code: str
+      name_key: str
+
+  Contract:
+    kind: stored
+    pk: contract_ref
+    description: 계약(12/6). 나라장터 계약현황(용역)에서 공고번호로 이어진 계약. 장기계속은 연차별 계약, 참조번호 끝 두 자리는 변경 차수. data/parsed/contracts 에서 응답 시 읽는다
+    properties:
+      contract_ref: str
+      notice_no: str
+      contract_date: date?
+      end_date: date?
+      total_krw: int?
+      long_term: bool?
+      method: str?
+      joint: bool?
+      changed: bool?
+
+  Audit:
+    kind: derived
+    precomputed: true
+    pk: audit_id
+    description: 공고 첨부 전체 진단
+    properties:
+      audit_id: str
+      risk_score: int
+      risk_level: Severity
+      law_regime: LawRegime
+      parse_warnings: list[str]
+  Finding:
+    kind: derived
+    precomputed: true
+    pk: finding_id
+    description: "위험 문구. {audit_id}:{clause_id}:{rule_id}"
+    properties:
+      finding_id: str
+      severity: Severity
+      quoted_clause: str
+      suggested_rewrite: str
+      sources: json
+  ReviewCandidate:
+    kind: derived
+    precomputed: true
+    pk: candidate_id
+    description: "검토 후보. {audit_id}:{clause_id}"
+    properties:
+      candidate_id: str
+      signals: list[str]
+  AIFlag:
+    kind: derived
+    precomputed: false
+    pk: flag_id
+    description: AI 추정, 검토 필요. 점수에 반영하지 않는다
+    properties:
+      flag_id: str
+      quoted_clause: str
+      concern: str
+      category: RiskCategory?
+  Brief:
+    kind: derived
+    precomputed: false
+    pk: brief_id
+    description: "브리프. {role}|{notice_no}|rev=<0/1>"
+    properties:
+      brief_id: str
+      body: json
+  Report:
+    kind: derived
+    precomputed: false
+    pk: report_url
+    description: 공유용 HTML 리포트
+    properties:
+      report_url: str
+
+# from_min/from_max: from 객체 하나가 갖는 링크 수. to_min/to_max: to 객체 하나가 받는 링크 수. null = 제한 없음
+links:
+  issued_by: {from: Notice, to: [Agency], from_min: 1, from_max: 1, to_min: 0, to_max: null}
+  classified_as: {from: Notice, to: [Item], from_min: 0, from_max: 1, to_min: 0, to_max: null}
+  has_document: {from: Notice, to: [Document], from_min: 0, from_max: null, to_min: 1, to_max: null, properties: {order: int}}
+  # 12/2: 색인 대상 조항(자격요건·신호어)만 저장하므로 조항이 없는 문서가 있다
+  contains: {from: Document, to: [Clause], from_min: 0, from_max: null, to_min: 1, to_max: 1}
+  resulted_in: {from: Notice, to: [AwardResult], from_min: 0, from_max: null, to_min: 1, to_max: 1}
+  won_by: {from: AwardResult, to: [Company], from_min: 0, from_max: 1, to_min: 0, to_max: null}
+  matches: {from: Clause, to: [RiskRule], from_min: 0, from_max: null, to_min: 0, to_max: null, properties: {span: str, extracted: json}}
+  cites: {from: RiskRule, to: [LawArticle], from_min: 1, from_max: null, to_min: 0, to_max: null, properties: {quote: str}}
+  requires: {from: Clause, to: [Requirement], from_min: 0, from_max: null, to_min: 1, to_max: 1}
+  became: {from: Notice, to: [Notice], from_min: 0, from_max: null, to_min: 0, to_max: 1}
+  received_opinion: {from: Notice, to: [SpecOpinion], from_min: 0, from_max: null, to_min: 1, to_max: 1}
+  has_bid: {from: Notice, to: [BidRecord], from_min: 0, from_max: null, to_min: 1, to_max: 1}
+  similar_to: {from: Clause, to: [Clause], from_min: 0, from_max: null, to_min: 0, to_max: null, symmetric: true, properties: {jaccard: decimal}}
+  interpreted_by: {from: LawArticle, to: [Interpretation], from_min: 0, from_max: null, to_min: 0, to_max: null, properties: {match: LinkMatch}}
+  has_finding: {from: Audit, to: [Finding], from_min: 0, from_max: null, to_min: 1, to_max: 1}
+  # from_min/from_max 는 to 타입마다 적용: Finding 하나가 Clause 1개, RiskRule 1개를 가리킨다
+  round_of: {from: Notice, to: [Program], from_min: 0, from_max: 1, to_min: 1, to_max: null}
+  contracted_as: {from: Notice, to: [Contract], from_min: 0, from_max: null, to_min: 1, to_max: 1}
+  member_of: {from: Company, to: [Contract], from_min: 0, from_max: null, to_min: 1, to_max: null}
+  part_of: {from: Agency, to: [Agency], from_min: 0, from_max: 1, to_min: 0, to_max: null}
+  about: {from: Finding, to: [Clause, RiskRule], from_min: 1, from_max: 1, to_min: 0, to_max: null}
+
+functions:
+  Agency.market_stats: {args: {lookback_months: int}, returns: MarketStats}
+  Agency.single_bid_ratio: {args: {lookback_months: int}, returns: Pct}
+  Agency.restriction_patterns: {args: {lookback_months: int, top: int}, returns: "list[RulePattern]"}
+  Item.baseline: {args: {lookback_months: int}, returns: Baseline}
+  Clause.matched_rules: {args: {}, returns: "list[RiskRule]"}
+  Clause.similar_history: {args: {lookback_months: int}, returns: HistoryStats}
+  RiskRule.citations: {args: {}, returns: "list[Citation]"}
+  Program.rounds: {args: {before: date}, returns: "list[Round]"}
+  Program.incumbent: {args: {}, returns: Incumbent}
+  Agency.parent_stats: {args: {lookback_months: int}, returns: ParentStats}
+  Notice.market_context: {args: {lookback_months: int}, returns: MarketStats}
+  Notice.risk_score: {args: {}, returns: int}
+  Notice.fit_score: {args: {assume_revised: bool}, returns: FitScore}
+  LawArticle.search: {args: {query: str, top_k: int}, returns: "list[LawArticle]"}
+  LawArticle.interpretations: {args: {limit: int}, returns: "list[Interpretation]"}
+  Interpretation.search: {args: {query: str, top_k: int}, returns: "list[Interpretation]"}
+  Notice.stat_cube: {args: {metrics: "list[str]", filters: json, group_by: "str?"}, returns: Cube}
+
+actions:
+  Document.audit: {args: {budget_krw: "int?", duration_days: "int?", contract_method: "ContractMethod?"}, creates: [Audit, Finding, ReviewCandidate]}
+  Notice.audit: {args: {budget_krw: "int?", duration_days: "int?", contract_method: "ContractMethod?"}, creates: [Audit, Finding, ReviewCandidate]}
+  Clause.suggest_rewrite: {args: {rule_id: str, extracted: json}, creates: []}
+  Notice.generate_brief: {args: {role: str, assume_revised: "bool?", ai_flags: "json?"}, creates: [Brief, AIFlag]}
+  Brief.publish: {args: {}, creates: [Report]}
+
+# Tool 8 이 읽을 수 있는 뷰 6개. 업체 식별 정보와 의견 원문은 넣지 않는다.
+views:
+  v_notice:
+    notice_no: str
+    notice_group: str
+    is_latest: bool
+    stage: Stage
+    title: str
+    agency_code: str
+    item_group: ItemKeywordGroup?
+    budget_krw: int?
+    notice_date: date
+    contract_method: ContractMethod
+    law_regime: LawRegime
+    is_reannounce: bool
+    docs_collected: bool
+  v_notice_group:
+    notice_group: str
+    last_notice_no: str
+    agency_code: str
+    item_group: ItemKeywordGroup?
+    budget_krw: int?
+    first_notice_date: date
+    notice_count: int
+    outcome: AwardStatus
+    had_failed: bool
+    docs_collected: bool
+  v_award:
+    award_id: str
+    notice_no: str
+    notice_group: str
+    status: AwardStatus
+    participants: int?
+    award_rate_pct: decimal?
+    award_amount_krw: int?
+    opened_at: datetime?
+  v_rule_hit:
+    notice_no: str
+    notice_group: str
+    rule_id: str
+    category: RiskCategory
+    severity: Severity
+    doc_kind: DocKind
+  v_agency:
+    agency_code: str
+    name: str
+    agency_type: AgencyType
+    region: str?
+  v_item_group:
+    group_code: ItemGroupCode
+    name: str
+    notice_groups: int

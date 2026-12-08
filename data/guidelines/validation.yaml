@@ -1,0 +1,306 @@
+# 규칙별 실제 공고 정밀도 (docs/RULE_VALIDATION.md B). scripts/validate_rules.py score 가 만든다.
+# 손으로 고치지 않는다. 판정은 작성자가 아닌 별도 AI 가 했으며, 법률 전문가의 판정이 아니다.
+# 규칙이나 엔진의 해시가 지금과 다르면 무효다. status 는 참고용이고, 통과 여부는 건수로 다시 계산한다.
+run: fairbid-validation-2
+corpus_version: law-2026-12-02c
+audited_notices: 25204
+candidates_sha256: 21d86f4e1aa5c757bb89d9747939e0ebec5a12aec6ba75e32e04b016d141bfb5
+rules:
+  BRAND-01:
+    content_sha256: d2f1dc4c5625a68663a9f29432ea879910878e28a960f6291dc3a58e4162ac78
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 34dd86306dd123399e7568f203540feecac4e03735973e993ae95720d7fed5c1
+    seed: fairbid-validation-2:BRAND-01
+    candidates: 0
+    candidates_before_exclusion: 0
+    sample: 0
+    status: LOW_SAMPLE
+    run: fairbid-validation-2
+    candidates_sha256: 21d86f4e1aa5c757bb89d9747939e0ebec5a12aec6ba75e32e04b016d141bfb5
+  EVAL-01:
+    content_sha256: 41c9281c815a96464462f9a2dd8bb9c92b527b3220d997ed07011d736d4be20b
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: a0aa9039bc8bfde7d56f5388974b4ddfb740084604f27ea1fc993144551ca526
+    seed: fairbid-validation-2:EVAL-01
+    candidates: 3
+    candidates_before_exclusion: 53
+    sample: 0
+    status: LOW_SAMPLE
+    run: fairbid-validation-2
+    candidates_sha256: 21d86f4e1aa5c757bb89d9747939e0ebec5a12aec6ba75e32e04b016d141bfb5
+  EVAL-02:
+    content_sha256: 817ef1e9d44e22715e5fbccf59431b6203982d7521b9eb1a0a0082c5e8e5b475
+    engine_sha256: 97aba01ee9f046603290e7fa4a678a818cd07887e35c7ddf2fb9034e2772c7c5
+    cited_sha256: d0a193cac5946483b7a69d5dd65500a78adc527a690e6dad4340292866998341
+    seed: fairbid-validation-8:EVAL-02
+    run: fairbid-validation-8
+    candidates_sha256: 9707e2e833ad12ede3e0a83d8fd122acb8101da825986c4cbed456613b1435ef
+    candidates: 0
+    candidates_before_exclusion: 0
+    sample: 0
+    status: LOW_SAMPLE
+  JOINT-01:
+    content_sha256: caa73c7d6c375a281beda243709832ed497169858cddf31de922c5f039944e9d
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: de8783332c422de348fbedccc3dee8027a4d26db0819e1e2af218504e90fe4e3
+    seed: fairbid-validation-4:JOINT-01
+    run: fairbid-validation-4
+    candidates_sha256: 6149e32fd96badf0d0db3fec07562332211ad64104e359a8a7da0fe85d4ee273
+    candidates: 3406
+    candidates_before_exclusion: 3671
+    sample: 50
+    correct: 14
+    incorrect: 36
+    unsure: 0
+    precision: 0.28
+    wilson95:
+    - 0.1747
+    - 0.4167
+    status: FAIL
+    packet_sha256: 433421d29ac6d9039827a445277884956beb532020c2d07cb9547d3c34d16041
+    judgments_sha256: f779afcfbbc48c8228cf9aa4072708771d949319c663da89e1f6018a1cfe96d0
+  JOINT-02:
+    content_sha256: 49f9079cf3887cd36633b903720ee107d3b3845245c12696d121f898371b7efd
+    engine_sha256: 7458392bce7249637cb02e40f5fa9be4649010db52607bbd8f56e24f3c5fd252
+    cited_sha256: de8783332c422de348fbedccc3dee8027a4d26db0819e1e2af218504e90fe4e3
+    seed: fairbid-validation-5:JOINT-02
+    run: fairbid-validation-5
+    candidates_sha256: e78ed4eec585861d64150f399e8e83828ecb79ea4cf7cd0bad97a1ee777c42e9
+    candidates: 159
+    candidates_before_exclusion: 177
+    sample: 50
+    correct: 24
+    incorrect: 25
+    unsure: 1
+    precision: 0.48
+    wilson95:
+    - 0.348
+    - 0.6149
+    status: FAIL
+    packet_sha256: 1ccc0b622bbc06e7136478d7ffbbe5d3ccb15803c5bb3a54ca9fe7b515c34d5c
+    judgments_sha256: 0d86813413d142c343cea97a2d115ae90733cb2aee29ffbae8fd53726b8bde6b
+  JOINT-03:
+    content_sha256: 884bf9038232f29ca3cbee6cbf6b6270301155391a70fb73abd3fd5c7fa12335
+    engine_sha256: 7458392bce7249637cb02e40f5fa9be4649010db52607bbd8f56e24f3c5fd252
+    cited_sha256: de8783332c422de348fbedccc3dee8027a4d26db0819e1e2af218504e90fe4e3
+    seed: fairbid-validation-6:JOINT-03
+    run: fairbid-validation-6
+    candidates_sha256: aa2a315c2b9bcfcd6f1c78f05465a9cd5b19aa5d81dc92867fe8f12ca3496ce2
+    candidates: 104
+    candidates_before_exclusion: 143
+    sample: 50
+    correct: 36
+    incorrect: 14
+    unsure: 0
+    precision: 0.72
+    wilson95:
+    - 0.5833
+    - 0.8253
+    status: FAIL
+    packet_sha256: 298895de9e9e9396f9d6f323bee4baf402d2ec2395f96f32f54dabeb09a5fdf6
+    judgments_sha256: ace19a4f27f07edd9af57dcedcb72f96db5823318a86ff61ae1c8ac55b6d6536
+  QUAL-01:
+    content_sha256: a5ba82df1ead017f124e7aeaf8e689b229953996581ccab584e35f8972a43b86
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 77581f624b2ae0ebec6d407b6a9144c420bd0200ee1491e91be3e1c7614e1743
+    seed: fairbid-validation-2:QUAL-01
+    candidates: 1
+    candidates_before_exclusion: 1
+    sample: 0
+    status: LOW_SAMPLE
+    run: fairbid-validation-2
+    candidates_sha256: 21d86f4e1aa5c757bb89d9747939e0ebec5a12aec6ba75e32e04b016d141bfb5
+  QUAL-01B:
+    content_sha256: 13b97ac3452a625b7b87d976d00d0c3316de61023b9fb87025abc8e5b1cd941f
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 8c8c655c32dca41ed9b53826db5270d9a7658110661271daedea2eceddf782b8
+    seed: fairbid-validation-2:QUAL-01B
+    candidates: 1
+    candidates_before_exclusion: 1
+    sample: 0
+    status: LOW_SAMPLE
+    run: fairbid-validation-2
+    candidates_sha256: 21d86f4e1aa5c757bb89d9747939e0ebec5a12aec6ba75e32e04b016d141bfb5
+  QUAL-01BS:
+    content_sha256: 2733048bc88a50cad603db9fd34539a94d3a2c38dd5c0cdaf74e4a199d06be5f
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 8c8c655c32dca41ed9b53826db5270d9a7658110661271daedea2eceddf782b8
+    seed: fairbid-validation-3:QUAL-01BS
+    run: fairbid-validation-3
+    candidates_sha256: faf6e3cfa649234d9daa1a6845bbb0b109ec9d2a5af53caea23046fc10f310bb
+    candidates: 1
+    candidates_before_exclusion: 1
+    sample: 0
+    status: LOW_SAMPLE
+  QUAL-02:
+    content_sha256: 363739725978347588a40ebd7cd602ace7ea9874c79a5c1534c3c68cdfbd9d24
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 7404f8208d0cccc27b5c569a97372b3061b8ea55357f90c032bc6c451317f8ff
+    seed: fairbid-validation-2:QUAL-02
+    candidates: 5
+    candidates_before_exclusion: 5
+    sample: 0
+    status: LOW_SAMPLE
+    run: fairbid-validation-2
+    candidates_sha256: 21d86f4e1aa5c757bb89d9747939e0ebec5a12aec6ba75e32e04b016d141bfb5
+  QUAL-02S:
+    content_sha256: c4c4dc1d578c18f36764e2cc98b0f70253b1b5730cf0d6e50ebd930a5ee71af4
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 7404f8208d0cccc27b5c569a97372b3061b8ea55357f90c032bc6c451317f8ff
+    seed: fairbid-validation-3:QUAL-02S
+    run: fairbid-validation-3
+    candidates_sha256: faf6e3cfa649234d9daa1a6845bbb0b109ec9d2a5af53caea23046fc10f310bb
+    candidates: 5
+    candidates_before_exclusion: 5
+    sample: 0
+    status: LOW_SAMPLE
+  QUAL-03:
+    content_sha256: 2903a042838018d55e88aa1141a51f3074ea98b793037d0fc7fd37cb7fbbe54f
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 0e860edff0e714b52ccf82fdf174df809a6e83d0e8d4b99e1aef99268975d065
+    seed: fairbid-validation-2:QUAL-03
+    candidates: 0
+    candidates_before_exclusion: 0
+    sample: 0
+    status: LOW_SAMPLE
+    run: fairbid-validation-2
+    candidates_sha256: 21d86f4e1aa5c757bb89d9747939e0ebec5a12aec6ba75e32e04b016d141bfb5
+  QUAL-04:
+    content_sha256: 31aafd30efd04453e4d7779dd67e0bc23277583aecf7caa3b5457236fe1dd3e2
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 8c885bf5aaa98844168209cc4ab316c4aeeb526e93e8003c5083abea6b071864
+    seed: fairbid-validation-2:QUAL-04
+    candidates: 0
+    candidates_before_exclusion: 0
+    sample: 0
+    status: LOW_SAMPLE
+    run: fairbid-validation-2
+    candidates_sha256: 21d86f4e1aa5c757bb89d9747939e0ebec5a12aec6ba75e32e04b016d141bfb5
+  QUAL-05:
+    content_sha256: 8a6852229a24cc7e8a913d51fa2589257462218f2d3ca74dafd52bc1387048c0
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: d1ef0a0a7983e3225b7dd1c89c0821cb4166d80fcb73fe7cd83f2f857626b0ab
+    seed: fairbid-validation-2:QUAL-05
+    candidates: 0
+    candidates_before_exclusion: 0
+    sample: 0
+    status: LOW_SAMPLE
+    run: fairbid-validation-2
+    candidates_sha256: 21d86f4e1aa5c757bb89d9747939e0ebec5a12aec6ba75e32e04b016d141bfb5
+  SW-01:
+    content_sha256: b9c0c377bb99c0c180bf0ab7b8a20685a9a4832b8c36e73a3849da932d525304
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: c9fb8e980d47f39e73709984fe44cc8465f72e3da65b73f23076930994dae768
+    seed: fairbid-validation-2:SW-01
+    candidates: 5
+    candidates_before_exclusion: 9
+    sample: 0
+    status: LOW_SAMPLE
+    run: fairbid-validation-2
+    candidates_sha256: 21d86f4e1aa5c757bb89d9747939e0ebec5a12aec6ba75e32e04b016d141bfb5
+  SW-02:
+    content_sha256: 909a8cb37f479bd42269923afe03485f2127f4e15742133da6ab176444d59469
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 3b16f82090cee46b3c165b62bb1367e89747ef305e082ac2a36a7c9071ad8c14
+    seed: fairbid-validation-2:SW-02
+    candidates: 151
+    candidates_before_exclusion: 151
+    sample: 0
+    status: NOT_MEASURED
+    run: fairbid-validation-2
+    candidates_sha256: 21d86f4e1aa5c757bb89d9747939e0ebec5a12aec6ba75e32e04b016d141bfb5
+  SW-03:
+    content_sha256: 0a5a4c4a5020077740bc9b7443849956c968a109e960b7916707d275b71b25dc
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 7d3d332264d9da1055091e605e4d51b9bedd92971aeec7c0c7a55fbe0a0b3289
+    seed: fairbid-validation-2:SW-03
+    candidates: 92
+    candidates_before_exclusion: 102
+    sample: 0
+    status: NOT_MEASURED
+    run: fairbid-validation-2
+    candidates_sha256: 21d86f4e1aa5c757bb89d9747939e0ebec5a12aec6ba75e32e04b016d141bfb5
+  SW-03S:
+    content_sha256: 66f85c77a05dd47ae0b7ddc1fc1ae455634271bfb7a6538df045e768319d18f9
+    engine_sha256: 97aba01ee9f046603290e7fa4a678a818cd07887e35c7ddf2fb9034e2772c7c5
+    cited_sha256: 7d3d332264d9da1055091e605e4d51b9bedd92971aeec7c0c7a55fbe0a0b3289
+    seed: fairbid-validation-8:SW-03S
+    run: fairbid-validation-8
+    candidates_sha256: 9707e2e833ad12ede3e0a83d8fd122acb8101da825986c4cbed456613b1435ef
+    candidates: 38
+    candidates_before_exclusion: 38
+    sample: 38
+    correct: 34
+    incorrect: 1
+    unsure: 3
+    precision: 0.8947
+    wilson95:
+    - 0.7587
+    - 0.9583
+    status: FAIL
+    packet_sha256: 4ca8465ce7effa52d346e3e369a90134bf540c21bb009a68ab319bf0eb7652cd
+    judgments_sha256: b2f54ed72e36cab101febabf10c7c13b6dc5d099e78989be6883d2775d6e101c
+  SW-04:
+    content_sha256: 853cbd2b1d8e2be3b3e31179d5707abfe24d42782a92b90dd3260283eb4aec51
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 2dc61cea865216fc95411bf1292b2875365763882e2263cebef8e5e8e5d5158e
+    seed: fairbid-validation-2:SW-04
+    candidates: 2
+    candidates_before_exclusion: 2
+    sample: 0
+    status: LOW_SAMPLE
+    run: fairbid-validation-2
+    candidates_sha256: 21d86f4e1aa5c757bb89d9747939e0ebec5a12aec6ba75e32e04b016d141bfb5
+  TIME-01:
+    content_sha256: f5349bdfc315d4d8951780bd45b6e8f1237adc00e3c8f200f486c5231d1133fc
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 2aef2acf677ce54a86a5dc810bef3f3cc87b2e376f947831bfa5d48dd606a8bb
+    seed: fairbid-validation-2:TIME-01
+    candidates: 139
+    candidates_before_exclusion: 147
+    sample: 0
+    status: NOT_MEASURED
+    run: fairbid-validation-2
+    candidates_sha256: 21d86f4e1aa5c757bb89d9747939e0ebec5a12aec6ba75e32e04b016d141bfb5
+  TIME-01S:
+    content_sha256: fd4387ee817bc9a34f639ed6b7ed234dc726e1da668db0693a2c00da1559e36c
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 83d2bb8c5aa64df6dd4c1141f0560adf3f3518ed25b200cd8265b2e441beca59
+    seed: fairbid-validation-3:TIME-01S
+    run: fairbid-validation-3
+    candidates_sha256: faf6e3cfa649234d9daa1a6845bbb0b109ec9d2a5af53caea23046fc10f310bb
+    candidates: 147
+    candidates_before_exclusion: 147
+    sample: 50
+    correct: 32
+    incorrect: 13
+    unsure: 5
+    precision: 0.64
+    wilson95:
+    - 0.5014
+    - 0.7586
+    status: FAIL
+    packet_sha256: 89feea4d266c5906a0edecfff6485f4927073b38f371ab2af634291a1e0c4996
+    judgments_sha256: 4d8d86ceace59efa686d2a1df1af527ebae35be462937eba7e75d231eafbed9f
+  TIME-01T:
+    content_sha256: 187041d6fea85cb28f315e2fe6f6c2f7125db7a5a6dfeeec46cce5df6a2855cd
+    engine_sha256: 97aba01ee9f046603290e7fa4a678a818cd07887e35c7ddf2fb9034e2772c7c5
+    cited_sha256: 83d2bb8c5aa64df6dd4c1141f0560adf3f3518ed25b200cd8265b2e441beca59
+    seed: fairbid-validation-8:TIME-01T
+    run: fairbid-validation-8
+    candidates_sha256: 9707e2e833ad12ede3e0a83d8fd122acb8101da825986c4cbed456613b1435ef
+    candidates: 1
+    candidates_before_exclusion: 1
+    sample: 0
+    status: LOW_SAMPLE
+  TIME-02:
+    content_sha256: d048cd2f7103047b73977361c7f6621c3e1376dfa3aa68e4550127b4fb068bc2
+    engine_sha256: 170dbc48f2ee4c4f4398351d882590bfd7885b7599267a71479a963b19505923
+    cited_sha256: 2f764039249a108810a5d03726d67ea0e36c12fe731f1671c413fd2ab6eadcbd
+    seed: fairbid-validation-2:TIME-02
+    candidates: 9
+    candidates_before_exclusion: 10
+    sample: 0
+    status: LOW_SAMPLE
+    run: fairbid-validation-2
+    candidates_sha256: 21d86f4e1aa5c757bb89d9747939e0ebec5a12aec6ba75e32e04b016d141bfb5

@@ -1,0 +1,10 @@
+{
+ "notices": 18994,
+ "contracts": 53988,
+ "sha256": "5e831dc083f4982a1f69602ed01e629e377494924bd9e411be38e1918780ca0f",
+ "source": "api_raw/h (계약현황 용역)",
+ "dropped_fields": [
+  "corpList 대표자·사업자번호",
+  "담당자 이름·전화"
+ ]
+}

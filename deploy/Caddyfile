@@ -1,0 +1,7 @@
+# 인증서는 Caddy 가 자동으로 받는다. 원래 Host 헤더를 앱에 그대로 넘긴다(Caddy 기본값).
+{$DOMAIN} {
+	request_body {
+		max_size 1MB
+	}
+	reverse_proxy app:8000
+}

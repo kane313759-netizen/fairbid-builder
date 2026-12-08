@@ -1,0 +1,204 @@
+# SW 업종 규칙. 형식은 ../rules.yaml 과 같다.
+# 소프트웨어 진흥법의 "국가기관등"에는 지방자치단체가 포함된다(SW-ACT:21:4). 그래서 citations_local 에도 같은 조문을 쓴다.
+# SW-02·SW-04 는 조문이 공고문 명시나 상주 제한을 직접 정하지 않아 교차검토를 통과할 수 없다.
+# 확정 판정에 쓰지 않고 needs_review(확인 안내)로만 내보낸다.
+# 누락형은 수의계약에 적용하지 않는다(견적 공고에는 공고문·제안요청서가 따로 없는 경우가 많다).
+# state_organ_rule: 중앙부처·지자체·교육청이 아니면 "국가기관등"인지 확실하지 않아 확정하지 않는다.
+# 누락형(absence)은 본공고 문서만으로 판정한다. 사전규격 단계 문서는 쓰지 않는다(SPEC §16.10).
+sector: sw
+
+rules:
+  - rule_id: SW-01
+    category: SW_PROCEDURE
+    scope: notice_bundle
+    check_type: absence
+    severity: MEDIUM
+    title: 대기업 참여제한 하한제도 적용 여부 확인 필요
+    skip_private_contract: true
+    state_organ_rule: true
+    doc_kinds: [notice, rfp]
+    applies_when: "is_sw_project == true"
+    detect:
+      any_regex: ['대\s*[·ㆍ․‧∙/,]?\s*중견\s*기업', '대기업[^.\n]{0,40}(?:참여|제한|하한)', '상호\s*출자\s*제한', '진흥법[」｣]?\s*제\s*48\s*조', '사업\s*금액의?\s*하한', '대기업인\s*(?:소프트웨어|SW|S/W)',
+                  '중소기업자\s*간\s*(?:제한\s*)?경쟁', '중소기업기본법[」｣]?\s*제\s*2\s*조',
+                  '중소\s*(?:소프트웨어|SW|S/W)\s*사업자의?\s*(?:사업\s*)?참여\s*지원',
+                  '(?:중\s*[·ㆍ․‧∙・/,.]?\s*소\s*기업|소\s*기업|소상공인)[^\n]{0,30}확인서',
+                  '(?:중소\s*기업|소\s*기업|소상공인)(?:자|자간)?[^.\n]{0,15}(?:제한|한정|우선\s*조달|만\s*(?:참가|참여))',
+                  '직접\s*생산\s*(?:확인|증명)', '중소기업\s*협동\s*조합[^.\n]{0,20}추천']
+    # 참가자격을 중소기업자로 제한한 공고는 대기업이 참여할 수 없으므로 누락으로 보지 않는다
+    citations: &sw01
+      - {chunk_id: "SW-ACT:21:4", quote: "국가기관, 지방자치단체, 국가 또는 지방자치단체가 투자하거나 출연한 법인ㆍ단체 등으로서 대통령령으로 정하는 기관(이하 \"국가기관등\"이라 한다)"}
+      - {chunk_id: "SW-SME:3:2", quote: "입찰공고문 또는 제안요청서에 대기업 참여제한 하한제도 적용 여부(적용 근거 포함)를 명시하여야 한다"}
+      - {chunk_id: "SW-SME:3:1", quote: "사업금액의 하한을 적용하는 경우 다음 각 호의 사항을 준수하여야 한다"}
+      - {chunk_id: "SW-ACT:48:2", quote: "인 소프트웨어사업자의 참여"}
+    citations_local: *sw01
+    why_risky: "공고 문서에서 대기업 참여제한 하한제도를 적용하는지에 관한 내용을 찾지 못했다. 하한제도를 적용하는 소프트웨어사업인지, 다른 곳에 적용 여부와 근거를 적었는지 확인이 필요하다."
+    rewrite_templates:
+      - when: default
+        text: "대기업 참여제한 하한제도 적용 여부와 적용 근거: (해당 내용을 적는다)"
+    test_cases:
+      positive: [{text: "소프트웨어사업자로 신고한 업체", vars: {is_sw_project: true}}]
+      negative:
+        - {text: "대·중견기업 참여제한: 적용(근거: 중소 소프트웨어사업자의 사업 참여 지원에 관한 지침 제3조)", vars: {is_sw_project: true}}
+        - {text: "본 사업은 「소프트웨어 진흥법」 제48조에 따라 대기업인 소프트웨어사업자의 참여를 제한합니다.", vars: {is_sw_project: true}}
+        - {text: "중견기업·대기업인 SW 사업자가 아닌 자", vars: {is_sw_project: true}}
+        - {text: "「중소기업기본법」 제2조에 따른 중소기업자", vars: {is_sw_project: true}}
+        - {text: "중·소기업·소상공인확인서를 소지한 업체", vars: {is_sw_project: true}}
+        - {text: "소기업 또는 소상공인으로 제한", vars: {is_sw_project: true}}
+        - {text: "「중소 소프트웨어사업자의 사업 참여 지원에 관한 지침」 적용 대상 사업", vars: {is_sw_project: true}}
+        - {text: "소프트웨어사업자로 신고한 업체", vars: {is_sw_project: false}}
+
+  - rule_id: SW-02
+    category: SW_PROCEDURE
+    scope: notice_bundle
+    check_type: absence
+    severity: LOW
+    title: 과업심의 언급 없음 (안내)
+    skip_private_contract: true
+    state_organ_rule: true
+    doc_kinds: [notice, rfp, sow]
+    applies_when: "is_sw_project == true"
+    detect:
+      any_regex: ['과업\s*(?:내용)?\s*심의', '과업\s*내용의?\s*확정']
+    citations: &sw02
+      - {chunk_id: "SW-ACT:21:4", quote: "국가기관, 지방자치단체, 국가 또는 지방자치단체가 투자하거나 출연한 법인ㆍ단체 등으로서 대통령령으로 정하는 기관(이하 \"국가기관등\"이라 한다)"}
+      - {chunk_id: "SW-ACT:50:1", quote: "소프트웨어사업 과업심의위원회"}
+    citations_local: *sw02
+    why_risky: "공고 문서에서 과업심의에 관한 내용을 찾지 못했다. 인용한 조문은 과업심의위원회를 두도록 정하지만 공고문에 적도록 정하지는 않는다. 위원회 설치와 심의 여부를 확인한다. 법에서 정한 소프트웨어사업에 해당하는지도 확인해야 한다."
+    rewrite_templates:
+      - when: default
+        text: "(실제로 심의를 마친 경우에만) 과업내용은 과업심의위원회의 심의를 거쳐 확정했다."
+    test_cases:
+      positive: [{text: "사업 개요", vars: {is_sw_project: true}}]
+      negative: [{text: "과업심의위원회 심의를 거쳐 확정한다", vars: {is_sw_project: true}}]
+
+  - rule_id: SW-03
+    category: SW_PROCEDURE
+    scope: notice_bundle
+    check_type: absence
+    severity: LOW
+    title: 상용소프트웨어 직접구매 계획 확인 필요
+    skip_private_contract: true
+    state_organ_rule: true
+    doc_kinds: [notice, rfp]
+    # 총사업규모 = 추정가격 + 부가가치세, 기준 3억 원 (SW-MGMT:7:1, 7:2).
+    # 추정가격만으로 3억 원 이상이면 확정한다. 부가가치세를 10%로 보아야 넘는 구간(272,727,273원부터)은 needs_review.
+    applies_when: "is_sw_project == true and budget_krw >= 272727273"
+    confirm_when: "budget_krw >= 300000000"
+    confirm_reason: 부가가치세를 더한 총사업규모가 3억 원 이상인지 확인 필요(10%로 계산한 추정)
+    detect:
+      any_regex: ['직접\s*구매', '분리\s*발주', '상용\s*(?:SW|S/W|소프트웨어)[^.\n]{0,30}(?:구매|해당\s*없|없음|대상)']
+    citations: &sw03
+      - {chunk_id: "SW-ACT:21:4", quote: "국가기관, 지방자치단체, 국가 또는 지방자치단체가 투자하거나 출연한 법인ㆍ단체 등으로서 대통령령으로 정하는 기관(이하 \"국가기관등\"이라 한다)"}
+      - {chunk_id: "SW-MGMT:2", quote: "이 지침은 국가기관등이 법 제2조에 따른 소프트웨어사업을 수행할 경우에 적용한다"}
+      - {chunk_id: "SW-MGMT:7:8", quote: "직접구매 대상 상용소프트웨어 구매계획을 작성하여 발주계획서 및 입찰공고문에 명시하여야 하며"}
+      - {chunk_id: "SW-MGMT:7:1", quote: "총사업규모 3억원 이상인 사업으로 한다"}
+      - {chunk_id: "SW-MGMT:7:2", quote: "추정가격에 부가가치세를 포함한 금액으로 한다"}
+    citations_local: *sw03
+    why_risky: "추정가격만으로도 총사업규모가 3억 원 이상인데, 공고 문서에서 상용소프트웨어 직접구매에 관한 내용을 찾지 못했다. 직접구매 구매계획을 입찰공고문에 적었는지 확인이 필요하다. 법에서 정한 소프트웨어사업에 해당하는지도 확인해야 한다."
+    rewrite_templates:
+      - when: default
+        text: "직접구매 대상 상용소프트웨어 구매계획(별지 제2호서식)을 작성해 발주계획서와 입찰공고문에 적는다. 대상 품목이 없을 때 적는 방법은 서식에서 확인한다."
+    test_cases:
+      positive: [{text: "사업 개요", vars: {is_sw_project: true, budget_krw: 500000000}}]
+      negative:
+        - {text: "상용소프트웨어 직접구매 대상: 해당 없음", vars: {is_sw_project: true, budget_krw: 500000000}}
+        - {text: "사업 개요", vars: {is_sw_project: true, budget_krw: 200000000}}
+
+  - rule_id: SW-04
+    category: SW_PROCEDURE
+    scope: clause
+    check_type: presence
+    severity: LOW
+    title: "상주 의무 문구: 작업장소 협의 여부 확인"
+    state_organ_rule: true
+    doc_kinds: [rfp, sow]
+    # 조문이 유지·관리 사업을 제외하므로 유지관리 사업에는 적용하지 않는다
+    applies_when: "is_sw_project == true and is_maintenance == false"
+    detect:
+      any_regex:
+        - '(?:개발|투입|참여|수행|사업)\s*(?:인력|인원)[^.\n]{0,20}(?:전원|모두|반드시)[^.\n]{0,15}상주'
+        - '(?:전원|반드시)\s*(?:발주\s*기관|수요\s*기관|주관\s*기관|본\s*기관)[^.\n]{0,15}상주'
+      none_regex: ['협의|승인|원격|비상주|유지\s*보수|유지\s*관리|운영|관제|장애|감리']
+    citations: &sw04
+      - {chunk_id: "SW-ACT:21:4", quote: "국가기관, 지방자치단체, 국가 또는 지방자치단체가 투자하거나 출연한 법인ㆍ단체 등으로서 대통령령으로 정하는 기관(이하 \"국가기관등\"이라 한다)"}
+      - {chunk_id: "SW-MGMT:2", quote: "이 지침은 국가기관등이 법 제2조에 따른 소프트웨어사업을 수행할 경우에 적용한다"}
+      - {chunk_id: "SW-MGMT:14:1", quote: "계약상대자가 작업장소를 제시하는 경우 이를 우선 검토하여야 한다"}
+    citations_local: *sw04
+    why_risky: "상주 요구 자체를 막는 조문은 아니다. 작업장소를 협의하는지, 업체가 요건에 맞게 제시한 장소를 우선 검토할 수 있는지 확인이 필요하다. 법에서 정한 소프트웨어사업에 해당하는지도 확인해야 한다."
+    rewrite_templates:
+      - when: default
+        text: "작업장소 협의 시 계약상대자가 보안요구사항 등 제시된 요건을 준수하여 제시한 장소를 우선 검토한다."
+    test_cases:
+      positive: [{text: "개발 인력은 전원 발주기관에 상주하여 과업을 수행하여야 한다", vars: {is_sw_project: true, is_maintenance: false}}]
+      negative:
+        - {text: "개발 인력의 작업장소는 발주기관과 협의하여 정한다", vars: {is_sw_project: true, is_maintenance: false}}
+        - {text: "개발 인력은 전원 발주기관에 상주하여야 한다", vars: {is_sw_project: true, is_maintenance: true}}
+
+  - rule_id: TIME-02
+    category: UNREALISTIC_TIMELINE
+    scope: notice_bundle
+    check_type: absence
+    severity: MEDIUM
+    title: 적정 사업기간 산정 안내 확인 필요 (SW 개발사업)
+    skip_private_contract: true
+    state_organ_rule: true
+    doc_kinds: [notice, rfp]
+    applies_when: "is_sw_project == true and is_sw_development == true"
+    detect:
+      any_regex: ['적정\s*(?:한\s*)?(?:사업|개발|수행)?\s*기간', '(?:사업|개발)\s*기간\s*(?:종합\s*)?산정', '종합\s*산정서']
+    citations: &time02
+      - {chunk_id: "SW-ACT:21:4", quote: "국가기관, 지방자치단체, 국가 또는 지방자치단체가 투자하거나 출연한 법인ㆍ단체 등으로서 대통령령으로 정하는 기관(이하 \"국가기관등\"이라 한다)"}
+      - {chunk_id: "SW-MGMT:2", quote: "이 지침은 국가기관등이 법 제2조에 따른 소프트웨어사업을 수행할 경우에 적용한다"}
+      - {chunk_id: "SW-MGMT:10:4", quote: "적정 사업기간 산정 기준에 따른 사업\"임을 명시하고"}
+      - {chunk_id: "SW-MGMT:10:1", quote: "소프트웨어 개발사업을 추진하는 경우"}
+      - {chunk_id: "SW-MGMT:10:2", quote: "과업심의위원회 위원장에게 요청하여야 한다"}
+      - {chunk_id: "SW-MGMT:10:3", quote: "종합 산정서"}
+      - {chunk_id: "SW-ACT:45:1", quote: "적정 사업기간을 산정하여야 하며, 그 내용을 계약에 반영하여야 한다"}
+    citations_local: *time02
+    why_risky: "소프트웨어 개발사업으로 분류된 공고의 문서에서 적정 사업기간에 관한 내용을 찾지 못했다. 적정 사업기간을 산정했는지, 기준에 따른 사업이라고 적고 종합 산정서를 첨부했는지 확인이 필요하다."
+    rewrite_templates:
+      - when: default
+        text: "(기준에 따라 실제로 산정한 경우에만) 본 사업은 '소프트웨어 개발사업의 적정 사업기간 산정 기준에 따른 사업'이다. (별지 제4호서식 종합 산정서 첨부, 위원명과 서명은 제외)"
+    test_cases:
+      positive: [{text: "사업기간: 계약일부터 6개월", vars: {is_sw_project: true, is_sw_development: true}}]
+      negative:
+        - {text: "본 사업은 소프트웨어 개발사업의 적정 사업기간 산정 기준에 따른 사업임", vars: {is_sw_project: true, is_sw_development: true}}
+        - {text: "SW사업 적정기간 산정: 해당사항 없음", vars: {is_sw_project: true, is_sw_development: true}}
+        - {text: "별지 2. 소프트웨어사업 사업기간 종합산정서", vars: {is_sw_project: true, is_sw_development: true}}
+        - {text: "사업기간: 1년", vars: {is_sw_project: true, is_sw_development: false}}
+
+  # 12/2 2차 교차검토 지적(no_overclaim)을 반영한 새 규칙. 확정 판정은 추정가격 3억 원 이상에서만 나오므로
+  # 설명도 그 구간에 맞게 썼다. SW-03 과 그 기록은 그대로 둔다.
+  - rule_id: SW-03S
+    category: SW_PROCEDURE
+    scope: notice_bundle
+    check_type: absence
+    severity: LOW
+    title: 상용소프트웨어 직접구매 계획 확인 필요
+    skip_private_contract: true
+    state_organ_rule: true
+    doc_kinds: [notice, rfp]
+    # 총사업규모 = 추정가격 + 부가가치세, 기준 3억 원 (SW-MGMT:7:1, 7:2).
+    # 추정가격만으로 3억 원 이상이면 확정한다. 부가가치세를 10%로 보아야 넘는 구간(272,727,273원부터)은 needs_review.
+    applies_when: "is_sw_project == true and budget_krw >= 272727273"
+    confirm_when: "budget_krw >= 300000000"
+    confirm_reason: 부가가치세를 더한 총사업규모가 3억 원 이상인지 확인 필요(10%로 계산한 추정)
+    detect:
+      any_regex: ['직접\s*구매', '분리\s*발주', '상용\s*(?:SW|S/W|소프트웨어)[^.\n]{0,30}(?:구매|해당\s*없|없음|대상)']
+    citations: &sw03s
+      - {chunk_id: "SW-ACT:21:4", quote: "국가기관, 지방자치단체, 국가 또는 지방자치단체가 투자하거나 출연한 법인ㆍ단체 등으로서 대통령령으로 정하는 기관(이하 \"국가기관등\"이라 한다)"}
+      - {chunk_id: "SW-MGMT:2", quote: "이 지침은 국가기관등이 법 제2조에 따른 소프트웨어사업을 수행할 경우에 적용한다"}
+      - {chunk_id: "SW-MGMT:7:8", quote: "직접구매 대상 상용소프트웨어 구매계획을 작성하여 발주계획서 및 입찰공고문에 명시하여야 하며"}
+      - {chunk_id: "SW-MGMT:7:1", quote: "총사업규모 3억원 이상인 사업으로 한다"}
+      - {chunk_id: "SW-MGMT:7:2", quote: "추정가격에 부가가치세를 포함한 금액으로 한다"}
+    citations_local: *sw03s
+    why_risky: "추정가격에 부가가치세를 더한 총사업규모가 3억 원 이상이거나 그럴 수 있는 사업인데, 공고 문서에서 상용소프트웨어 직접구매에 관한 내용을 찾지 못했다. 추정가격만으로 3억 원 이상일 때만 확정하고, 추정가격이 3억 원 미만이면 총사업규모를 따로 확인해야 하므로 확인 필요로 둔다. 직접구매 구매계획을 입찰공고문에 적었는지 확인이 필요하다. 법에서 정한 소프트웨어사업에 해당하는지도 확인해야 한다."
+    rewrite_templates:
+      - when: default
+        text: "직접구매 대상 상용소프트웨어 구매계획(별지 제2호서식)을 작성해 발주계획서와 입찰공고문에 적는다. 대상 품목이 없을 때 적는 방법은 서식에서 확인한다."
+    test_cases:
+      positive: [{text: "사업 개요", vars: {is_sw_project: true, budget_krw: 500000000}}]
+      negative:
+        - {text: "상용소프트웨어 직접구매 대상: 해당 없음", vars: {is_sw_project: true, budget_krw: 500000000}}
+        - {text: "사업 개요", vars: {is_sw_project: true, budget_krw: 200000000}}

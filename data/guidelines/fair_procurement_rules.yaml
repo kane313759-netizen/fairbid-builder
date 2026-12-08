@@ -1,0 +1,364 @@
+# ██ DRAFT — 사용 금지 (2026-11-28 원문 대조 결과 오류 확인) ██
+# 이 초안은 원문 확인 전에 작성되었고, law.go.kr 대조 결과 다음 근거가 틀렸다:
+#   - KR-ACT-DEC-21-2: '실적 1배 이내'는 시행령 제21조 제2항이 아니라
+#     국가계약법 시행규칙 제25조 제2항 + 정부 입찰·계약 집행기준 제5조 제1항(용역은 원칙 1/3배, 최대 1배)이다.
+#   - KR-ACT-DEC-21-3: '중복 제한 금지'는 시행령 제21조 제3항이 아니라
+#     시행규칙 제25조 제5항 + 집행기준 제5조 제4항 제1호다.
+#   - PPS-SPEC-01: 특정상표·모델 지정 금지의 확인된 근거는 집행기준 제5조 제4항 제5호다.
+# 확인된 원문은 data/legal_sources/verified_excerpts_2026-11-28.md, 향후 구조는 docs/LEGAL_BASIS.md 참고.
+# 다음 단계에서 이 파일은 사람이 검증한 규칙 목록으로 다시 작성한다. 사례 12건도 출처 있는 것만 남긴다.
+
+# ─────────────────────────────────────────────────────────────
+# FairBid MCP 공정조달 규칙·사례 지식베이스 (RAG 원천 데이터)
+# ─────────────────────────────────────────────────────────────
+# ⚠ 중요: 이 파일의 법령 내용은 "원문 인용"이 아니라 개발팀이 작성한 "요지 요약"이다.
+#   - 모든 rules[].summary_ko 는 verification.status 가 UNVERIFIED_SUMMARY 인 동안
+#     법적 근거로 그대로 제시하면 안 된다.
+#   - 시연·배포 전 국가법령정보센터(https://www.law.go.kr, 법제처)에서 현행 조문을 확인하고,
+#     조문 번호·항·호와 요지를 대조한 뒤 status 를 VERIFIED 로, verified_at 에 확인일을 적는다.
+#   - 조달청 기준은 조달청 홈페이지 및 「정부 입찰·계약 집행기준」 등 기획재정부 계약예규
+#     현행본으로 확인한다. 조문 번호가 불확실한 항목은 article 을 null 로 두었다.
+#   - cases[] 의 12건은 실제 특정 감사 결과를 인용한 것이 아니라, 반복적으로 지적되는
+#     "유형"을 시연용으로 재구성한 예시(illustrative pattern)다. 문구 예시는 가상이다.
+#   - 지방자치단체 발주는 「지방자치단체를 당사자로 하는 계약에 관한 법률」 체계를 따르므로
+#     해당 조문을 별도로 매핑해야 한다 (현재 미반영).
+# ─────────────────────────────────────────────────────────────
+
+meta:
+  schema_version: 1
+  title: 공정조달 사전규격 진단 규칙·사례집
+  last_updated: "2026-11-28"
+  content_type: summary_not_quotation
+  default_verification_status: UNVERIFIED_SUMMARY
+  verify_at:
+    - name: 국가법령정보센터 (법제처)
+      url: https://www.law.go.kr
+    - name: 조달청
+      url: https://www.pps.go.kr
+  categories:
+    BRAND_OR_SPEC_BIAS: 특정 규격·상표 암시
+    EXCESSIVE_QUALIFICATION: 과도한 실적·인증 제한
+    UNREALISTIC_TIMELINE: 과업 대비 짧은 납기
+    AMBIGUOUS_EVALUATION: 모호한 평가 기준
+
+# ─────────────────────────────────────────────────────────────
+# 1. 규칙 (법령·기준 요지)
+# ─────────────────────────────────────────────────────────────
+rules:
+  - id: KR-ACT-DEC-21-1
+    title: 제한경쟁입찰의 허용 사유
+    source:
+      law_name: 국가를 당사자로 하는 계약에 관한 법률 시행령
+      article: 제21조 제1항
+      issuer: 기획재정부
+    summary_ko: >-
+      경쟁참가자의 자격은 계약의 성질·목적에 비추어 필요한 경우에 한해, 시행령이 열거한
+      사유(특수한 기술·설비가 필요한 경우의 기술 보유상황 또는 같은 종류의 실적, 일정 금액
+      이하 계약의 지역 제한, 중소기업자 제한 등)로만 제한할 수 있다는 취지. 열거되지 않은
+      사유로 참가자격을 좁히면 부당한 제한으로 다툼이 될 수 있다.
+    applies_to: [EXCESSIVE_QUALIFICATION]
+    keywords: [제한경쟁, 참가자격, 자격제한, 실적, 기술보유, 지역제한]
+    verification:
+      status: UNVERIFIED_SUMMARY
+      verified_at: null
+      note: 각 호의 정확한 문언과 금액 기준은 현행 시행령 원문으로 확인 필요.
+
+  - id: KR-ACT-DEC-21-2
+    title: 실적 제한의 상한 (계약목적물 규모 이내)
+    source:
+      law_name: 국가를 당사자로 하는 계약에 관한 법률 시행령
+      article: 제21조 제2항
+      issuer: 기획재정부
+    summary_ko: >-
+      실적으로 참가자격을 제한하는 경우, 요구 실적은 해당 계약목적물의 규모·양(또는 금액)을
+      넘지 않는 범위(1배 이내)로 정해야 한다는 취지. 추정가격의 2~3배 실적 요구,
+      동일 발주처 유형 한정 등은 과도한 제한으로 지적될 소지가 크다.
+    applies_to: [EXCESSIVE_QUALIFICATION]
+    keywords: [실적, 동종실적, 수행실적, 배 이상, 누적실적, 단일실적]
+    verification:
+      status: UNVERIFIED_SUMMARY
+      verified_at: null
+      note: "'1배 이내' 기준의 적용 범위(규모·양·금액)와 예외는 원문 확인 필요."
+
+  - id: KR-ACT-DEC-21-3
+    title: 참가자격 중복 제한 금지
+    source:
+      law_name: 국가를 당사자로 하는 계약에 관한 법률 시행령
+      article: 제21조 제3항
+      issuer: 기획재정부
+    summary_ko: >-
+      제한경쟁 사유(실적·기술보유·지역 등)를 원칙적으로 중복 적용해서는 안 되며,
+      시행령이 정한 예외에 해당할 때만 병행할 수 있다는 취지.
+    applies_to: [EXCESSIVE_QUALIFICATION]
+    keywords: [중복제한, 지역제한, 실적, 인증, 동시 충족]
+    verification:
+      status: UNVERIFIED_SUMMARY
+      verified_at: null
+      note: 허용되는 중복 조합(예외)은 원문 확인 필요. 항 번호도 대조할 것.
+
+  - id: PPS-SPEC-01
+    title: 특정 상표·모델 지정 금지와 '동등 이상' 원칙
+    source:
+      law_name: 정부 입찰·계약 집행기준 (기획재정부 계약예규) 및 조달청 규격 작성 기준
+      article: null
+      issuer: 기획재정부 / 조달청
+    summary_ko: >-
+      규격서·과업지시서에 특정 상표, 모델명, 제조사, 특허 제품을 지정하거나 이를 암시해
+      경쟁을 제한해서는 안 되며, 부득이 예시가 필요하면 '또는 동등 이상' 을 함께 적고
+      성능·기능 중심 요구사항으로 기술해야 한다는 취지.
+    applies_to: [BRAND_OR_SPEC_BIAS]
+    keywords: [상표, 모델명, 제조사, 동등 이상, 동등이상, 특정 제품, 전용, 호환 필수]
+    verification:
+      status: UNVERIFIED_SUMMARY
+      verified_at: null
+      note: 근거 예규·조달청 지침의 정확한 명칭과 조문 번호를 확인해 article 을 채울 것.
+
+  - id: PPS-SPEC-02
+    title: 특정 업체만 충족 가능한 사양·인증 요구 지양
+    source:
+      law_name: 조달청 규격 작성·사전규격 검토 관련 지침
+      article: null
+      issuer: 조달청
+    summary_ko: >-
+      상표를 쓰지 않더라도 특정 제품의 고유 수치 조합, 특정 제조사 파트너 자격,
+      과업과 직접 관련 없는 인증을 필수 요건으로 두어 사실상 특정 업체만 참여할 수 있게
+      만드는 것은 특정규격 지정과 같은 효과가 있어 피해야 한다는 취지.
+    applies_to: [BRAND_OR_SPEC_BIAS, EXCESSIVE_QUALIFICATION]
+    keywords: [파트너, 공인, 인증 필수, 고유 사양, 독점, 단일 제품]
+    verification:
+      status: UNVERIFIED_SUMMARY
+      verified_at: null
+      note: 해당 내용을 규정한 조달청 지침 명칭 확인 필요.
+
+  - id: PPS-SPEC-03
+    title: 사전규격 공개와 의견 반영
+    source:
+      law_name: 조달청 사전규격 공개 제도 (나라장터 사전규격 공개)
+      article: null
+      issuer: 조달청
+    summary_ko: >-
+      일정 금액 이상 구매·용역은 본공고 전 사전규격을 공개해 업체 의견을 받도록 하고,
+      제기된 특정규격·과도 제한 의견을 검토·반영하는 절차를 거친다는 취지.
+      FairBid 모드 A는 이 단계에서 위험 문구를 먼저 걸러내는 것을 목표로 한다.
+    applies_to: [BRAND_OR_SPEC_BIAS, EXCESSIVE_QUALIFICATION, UNREALISTIC_TIMELINE, AMBIGUOUS_EVALUATION]
+    keywords: [사전규격, 의견등록, 규격공개, 공개기간]
+    verification:
+      status: UNVERIFIED_SUMMARY
+      verified_at: null
+      note: 공개 대상 금액·공개 기간은 현행 기준으로 확인 필요.
+
+  - id: KR-ACT-NOTICE-PERIOD
+    title: 입찰공고 기간 확보
+    source:
+      law_name: 국가를 당사자로 하는 계약에 관한 법률 시행령
+      article: 제35조 (입찰공고의 시기, 확인 필요)
+      issuer: 기획재정부
+    summary_ko: >-
+      입찰공고는 입찰서·제안서 제출 마감 전 법정 기간을 두고 해야 하며, 협상에 의한 계약 등
+      제안서 작성이 필요한 경우 더 긴 기간이 요구되고 긴급공고 단축은 사유가 있을 때만
+      허용된다는 취지. 과도한 긴급공고는 참여 저조·유찰의 주된 원인이 된다.
+    applies_to: [UNREALISTIC_TIMELINE]
+    keywords: [긴급공고, 공고기간, 제안서 제출, 마감]
+    verification:
+      status: UNVERIFIED_SUMMARY
+      verified_at: null
+      note: 조문 번호와 일수 기준을 원문으로 확인할 것.
+
+  - id: SW-ACT-DURATION
+    title: 소프트웨어사업 적정 사업기간 보장
+    source:
+      law_name: 소프트웨어 진흥법 및 SW사업 관련 고시 (적정 사업기간 산정)
+      article: null
+      issuer: 과학기술정보통신부
+    summary_ko: >-
+      SW 개발·구축 사업은 과업 규모에 맞는 적정 사업기간을 산정해 보장해야 하며,
+      규모 대비 지나치게 짧은 기간은 품질 저하·참여 기피·유찰로 이어진다는 취지.
+    applies_to: [UNREALISTIC_TIMELINE]
+    keywords: [사업기간, 납기, 착수, 개월, 일 이내, 적정 기간]
+    verification:
+      status: UNVERIFIED_SUMMARY
+      verified_at: null
+      note: 근거 조문과 산정 가이드 명칭 확인 필요.
+
+  - id: EVAL-CRITERIA-01
+    title: 평가 기준의 구체성·객관성
+    source:
+      law_name: 협상에 의한 계약체결기준 (기획재정부 계약예규) 등
+      article: null
+      issuer: 기획재정부
+    summary_ko: >-
+      제안서 평가항목·배점·평가방법은 공고 시 구체적으로 공개해야 하며, 등급별 판단 기준 없이
+      평가위원 재량에 맡기는 표현이나 특정 업체에 유리한 항목은 공정성 시비의 원인이
+      된다는 취지.
+    applies_to: [AMBIGUOUS_EVALUATION]
+    keywords: [우수, 적정, 충분, 정성평가, 평가위원 재량, 배점, 가점]
+    verification:
+      status: UNVERIFIED_SUMMARY
+      verified_at: null
+      note: 근거 예규 명칭과 조항 확인 필요.
+
+  - id: SW-ACT-SME
+    title: SW사업 대기업 참여제한과 중소기업 참여 지원 (모드 B 참고)
+    source:
+      law_name: 소프트웨어 진흥법
+      article: 대기업인 소프트웨어사업자의 참여제한 조항 (확인 필요)
+      issuer: 과학기술정보통신부
+    summary_ko: >-
+      공공 SW사업에는 일정 요건에서 대기업 참여를 제한하는 제도가 있어 중소 SW기업의
+      참여 기회가 보장된다는 취지. 모드 B의 적합도 판단 시 참고 정보로만 사용한다.
+    applies_to: []
+    keywords: [대기업 참여제한, 중소 SW, 공공 SW사업]
+    verification:
+      status: UNVERIFIED_SUMMARY
+      verified_at: null
+      note: 조문 번호·예외 요건은 원문 확인 필요.
+
+# ─────────────────────────────────────────────────────────────
+# 2. 부당 제한·유찰 주요 사례 유형 12건 (illustrative pattern)
+#    bad_clause_example 은 가상 문구다. detection 은 2단계 compliance_rag.py 의 1차 필터.
+# ─────────────────────────────────────────────────────────────
+cases:
+  - id: CASE-01
+    title: 특정 외산 솔루션 상표·버전 명시
+    category: BRAND_OR_SPEC_BIAS
+    bad_clause_example: "DBMS는 Oracle Database 19c Enterprise Edition으로 구축한다."
+    why_risky: 특정 상표를 지정해 동등 성능 제품 공급자의 참여를 막는다.
+    suggested_rewrite: "DBMS는 트랜잭션 처리·이중화 등 [별첨 성능 요구사항]을 충족하는 상용 또는 공개 SW로 하며, 특정 제품 예시 시 '또는 동등 이상'으로 한다."
+    related_rules: [PPS-SPEC-01]
+    likely_outcome: [사전규격 이의제기, 감사 지적, 재공고]
+    detection:
+      keywords: [Oracle, SAP, Microsoft, VMware, Cisco, IBM, Tableau, Splunk, 전용, 정품]
+      regex: ['(?i)\b(oracle|sap|vmware|cisco|tableau|splunk)\b(?!.*동등)']
+
+  - id: CASE-02
+    title: 특정 모델의 고유 사양 수치 그대로 나열
+    category: BRAND_OR_SPEC_BIAS
+    bad_clause_example: "GPU 서버는 메모리 80GB, NVLink 600GB/s, 폼팩터 SXM4를 모두 충족해야 한다."
+    why_risky: 상표 없이도 단일 모델만 충족하는 수치 조합으로 사실상 특정 제품을 지정한다.
+    suggested_rewrite: "GPU 서버는 [모델 학습 처리량 X, 동시 추론 Y] 성능을 충족해야 하며, 성능 입증은 벤치마크 결과로 갈음할 수 있다."
+    related_rules: [PPS-SPEC-02, PPS-SPEC-01]
+    likely_outcome: [사전규격 이의제기, 단독응찰]
+    detection:
+      keywords: [폼팩터, 모두 충족, 정확히, 동일 사양]
+      regex: []
+
+  - id: CASE-03
+    title: 특정 제조사 공인 파트너 자격 필수
+    category: BRAND_OR_SPEC_BIAS
+    bad_clause_example: "입찰참가자는 ○○사 공인 Gold 등급 이상 파트너여야 한다."
+    why_risky: 제조사가 자격 부여를 통제하므로 경쟁이 제조사 판매망 안으로 좁혀진다.
+    suggested_rewrite: "공급 제품에 대한 기술지원 확약서(제조사 또는 공급사 발행)를 제출한다."
+    related_rules: [PPS-SPEC-02, KR-ACT-DEC-21-1]
+    likely_outcome: [민원, 감사 지적]
+    detection:
+      keywords: [공인 파트너, 골드 파트너, Gold, 총판, 인증 파트너]
+      regex: ['(?i)(gold|platinum|premier)\s*(등급|파트너|partner)']
+
+  - id: CASE-04
+    title: 추정가격의 수 배에 달하는 실적 요구
+    category: EXCESSIVE_QUALIFICATION
+    bad_clause_example: "최근 3년간 단일 계약 기준 10억 원 이상 동종 용역 수행실적 보유 (추정가격 3억 원 사업)"
+    why_risky: 실적 제한은 계약목적물 규모 이내로 정해야 하며, 3배 이상 요구는 중소기업 참여를 원천 봉쇄한다.
+    suggested_rewrite: "최근 3년간 추정가격(3억 원) 이내 금액의 동종 용역 수행실적 1건 이상 (실적 제한이 꼭 필요한 경우에 한함)"
+    related_rules: [KR-ACT-DEC-21-2]
+    likely_outcome: [유찰, 감사 지적]
+    detection:
+      keywords: [수행실적, 동종실적, 억 원 이상, 단일 계약]
+      regex: ['(\d+(?:\.\d+)?)\s*억\s*원?\s*이상.*실적', '실적.*(\d+(?:\.\d+)?)\s*억\s*원?\s*이상']
+
+  - id: CASE-05
+    title: 실적 인정 발주처 유형 한정
+    category: EXCESSIVE_QUALIFICATION
+    bad_clause_example: "중앙행정기관이 발주한 AI 플랫폼 구축 실적만 인정한다."
+    why_risky: 같은 성격의 민간·지자체·공공기관 실적을 배제해 기존 수행업체에 유리해진다.
+    suggested_rewrite: "발주처 구분 없이 동종(AI 플랫폼 구축) 용역 실적을 인정한다."
+    related_rules: [KR-ACT-DEC-21-1, KR-ACT-DEC-21-2]
+    likely_outcome: [민원, 단독응찰]
+    detection:
+      keywords: [실적만 인정, 중앙행정기관, 발주한 실적, 공공기관 실적에 한함]
+      regex: ['(중앙행정기관|공공기관|정부부처).{0,15}(실적만|에 한)']
+
+  - id: CASE-06
+    title: 실적·지역·인증 참가자격 중복 제한
+    category: EXCESSIVE_QUALIFICATION
+    bad_clause_example: "본사 소재지가 ○○도이고, 동종 실적 보유 및 ISO 27001 인증을 모두 갖춘 자"
+    why_risky: 제한경쟁 사유를 원칙적으로 중복 적용할 수 없는데 세 가지를 동시에 요구한다.
+    suggested_rewrite: "참가자격 제한 사유는 1개(예: 지역 제한)로 한정하고, 인증은 제안서 가점 또는 수행 단계 요구사항으로 옮긴다."
+    related_rules: [KR-ACT-DEC-21-3]
+    likely_outcome: [유찰, 감사 지적]
+    detection:
+      keywords: [모두 갖춘, 소재지, 이고, 동시에]
+      regex: ['소재.{0,30}(실적|인증)', '(실적|인증).{0,30}소재']
+
+  - id: CASE-07
+    title: 과업 규모와 무관한 고급 인증 필수
+    category: EXCESSIVE_QUALIFICATION
+    bad_clause_example: "입찰참가자는 CMMI Level 3 이상 인증을 보유해야 한다. (1억 원 데이터 정제 용역)"
+    why_risky: 과업 수행과 직접 관련성이 낮은 인증을 필수로 두면 중소기업 참여가 막힌다.
+    suggested_rewrite: "품질관리 방안을 제안서에 기술하도록 하고, 관련 인증은 정량평가 가점(배점 상한 명시)으로 반영한다."
+    related_rules: [PPS-SPEC-02, KR-ACT-DEC-21-1]
+    likely_outcome: [단독응찰, 민원]
+    detection:
+      keywords: [CMMI, SP인증, GS인증 필수, 인증을 보유해야, ISO]
+      regex: ['(?i)(cmmi|iso\s*\d+|gs\s*인증).{0,20}(보유|필수|이상)']
+
+  - id: CASE-08
+    title: 고급 인력 다수 상주 요구
+    category: EXCESSIVE_QUALIFICATION
+    bad_clause_example: "특급기술자 5인 이상을 사업 기간 내내 발주기관에 상주시켜야 한다. (사업비 2억 원)"
+    why_risky: 사업비로 감당하기 어려운 인력 요건은 사실상 대형 업체만 참여 가능하게 만든다.
+    suggested_rewrite: "PM 1인은 주요 일정(착수·중간·완료보고)에 참석하고, 투입 인력 등급·규모는 사업자가 제안하도록 한다."
+    related_rules: [KR-ACT-DEC-21-1]
+    likely_outcome: [유찰]
+    detection:
+      keywords: [특급기술자, 고급기술자, 상주, 인 이상]
+      regex: ['(특급|고급)\s*기술자\s*\d+\s*(인|명)\s*이상']
+
+  - id: CASE-09
+    title: 과업 규모 대비 비현실적 사업기간
+    category: UNREALISTIC_TIMELINE
+    bad_clause_example: "AI 민원분류 모델 개발·학습·시스템 연계 및 시범운영을 계약일로부터 30일 이내 완료한다."
+    why_risky: 적정 사업기간이 보장되지 않으면 정상 업체가 참여를 포기하고 품질 사고 위험이 커진다.
+    suggested_rewrite: "사업기간은 계약일로부터 5개월로 하며, 단계(데이터 구축 → 모델 개발 → 연계 → 시범운영)별 일정을 제안하도록 한다."
+    related_rules: [SW-ACT-DURATION]
+    likely_outcome: [유찰, 지체상금 분쟁]
+    detection:
+      keywords: [일 이내, 즉시, 계약일로부터]
+      regex: ['계약일?로부터\s*(\d+)\s*일\s*이내']
+      numeric_check: "budget_krw / duration_days 비율이 동종 사업 통계 대비 과도하면 플래그 (2단계 market_stats 연동)"
+
+  - id: CASE-10
+    title: 긴급공고 남용으로 제안 준비기간 부족
+    category: UNREALISTIC_TIMELINE
+    bad_clause_example: "본 공고는 긴급공고로 제안서 제출 마감은 공고일로부터 5일 후로 한다. (긴급 사유 미기재)"
+    why_risky: 법정 공고기간 단축은 사유가 있을 때만 가능하며, 준비기간 부족은 참여 저조·유찰로 이어진다.
+    suggested_rewrite: "긴급공고가 불가피하면 구체적 사유를 공고문에 적고, 그렇지 않으면 정상 공고기간을 확보한다."
+    related_rules: [KR-ACT-NOTICE-PERIOD]
+    likely_outcome: [유찰, 민원]
+    detection:
+      keywords: [긴급공고, 긴급입찰]
+      regex: ['긴급\s*(공고|입찰)']
+
+  - id: CASE-11
+    title: 판단 기준 없는 정성 평가 표현
+    category: AMBIGUOUS_EVALUATION
+    bad_clause_example: "기술력이 우수하다고 판단되는 경우 높은 점수를 부여한다."
+    why_risky: 등급별 기준이 없어 평가위원 재량이 커지고 결과에 대한 이의제기를 막기 어렵다.
+    suggested_rewrite: "평가항목별로 '수(요구사항 100% 충족 + 개선안 제시) / 우 / 미 / 양 / 가' 등급과 등급별 판단 기준·배점을 표로 명시한다."
+    related_rules: [EVAL-CRITERIA-01]
+    likely_outcome: [이의제기, 감사 지적]
+    detection:
+      keywords: [우수하다고 판단, 적정하다고 인정, 충분한, 높은 점수, 재량]
+      regex: ['(우수|적정|충분)\S*\s*(하다고|한 경우|하면).{0,20}(판단|인정|점수)']
+
+  - id: CASE-12
+    title: 기존 수행업체에 유리한 평가 항목
+    category: AMBIGUOUS_EVALUATION
+    bad_clause_example: "당 기관 정보시스템 운영 경험 보유 시 10점 가점"
+    why_risky: 특정 기관 경험 가점은 기존 사업자만 받을 수 있어 신규 진입을 구조적으로 막는다.
+    suggested_rewrite: "'유사 규모 정보시스템 운영 경험' 으로 일반화하고, 가점 상한을 총점의 소수 비율 이내로 정한다."
+    related_rules: [EVAL-CRITERIA-01, KR-ACT-DEC-21-1]
+    likely_outcome: [민원, 단독응찰]
+    detection:
+      keywords: [당 기관, 본 기관, 수행 경험 가점, 운영 경험 보유 시]
+      regex: ['(당|본)\s*기관.{0,20}(경험|실적).{0,10}가점']

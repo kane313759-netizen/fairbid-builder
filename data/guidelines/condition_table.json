@@ -1,0 +1,254 @@
+[
+ {
+  "label": "제한경쟁 (일반경쟁 대비)",
+  "with_n": 19232,
+  "without_n": 4533,
+  "with_rate": 0.4995,
+  "without_rate": 0.4778,
+  "risk_diff_pp": 1.8,
+  "ci_pp": [
+   0.1,
+   3.5
+  ],
+  "holm_p": 0.191,
+  "signal": false
+ },
+ {
+  "label": "지역 요건 있음",
+  "with_n": 1015,
+  "without_n": 12498,
+  "with_rate": 0.3537,
+  "without_rate": 0.5204,
+  "risk_diff_pp": -9.3,
+  "ci_pp": [
+   -12.3,
+   -6.3
+  ],
+  "holm_p": 1.82e-08,
+  "signal": true
+ },
+ {
+  "label": "인증 요건 있음",
+  "with_n": 1483,
+  "without_n": 18691,
+  "with_rate": 0.5981,
+  "without_rate": 0.4895,
+  "risk_diff_pp": 10.8,
+  "ci_pp": [
+   8.2,
+   13.4
+  ],
+  "holm_p": 7.88e-15,
+  "signal": true
+ },
+ {
+  "label": "업종 등록 2개 이상 요구",
+  "with_n": 2982,
+  "without_n": 22117,
+  "with_rate": 0.4494,
+  "without_rate": 0.5035,
+  "risk_diff_pp": -2.1,
+  "ci_pp": [
+   -4.0,
+   -0.2
+  ],
+  "holm_p": 0.191,
+  "signal": false
+ },
+ {
+  "label": "실적 금액 요건 있음",
+  "with_n": 318,
+  "without_n": 9906,
+  "with_rate": 0.6289,
+  "without_rate": 0.5449,
+  "risk_diff_pp": 10.0,
+  "ci_pp": [
+   4.7,
+   15.3
+  ],
+  "holm_p": 0.00239,
+  "signal": true
+ },
+ {
+  "label": "실적 금액 ≥ 추정가격의 1/3",
+  "with_n": 258,
+  "without_n": 9966,
+  "with_rate": 0.6318,
+  "without_rate": 0.5454,
+  "risk_diff_pp": 9.2,
+  "ci_pp": [
+   3.3,
+   15.0
+  ],
+  "holm_p": 0.0187,
+  "signal": true
+ },
+ {
+  "label": "공동계약 불허 문구 (JOINT-01 탐지)",
+  "with_n": 5897,
+  "without_n": 13950,
+  "with_rate": 0.5532,
+  "without_rate": 0.523,
+  "risk_diff_pp": 1.8,
+  "ci_pp": [
+   0.2,
+   3.3
+  ],
+  "holm_p": 0.179,
+  "signal": false
+ },
+ {
+  "label": "평가 결과 비공개 문구 (EVAL-02 탐지)",
+  "with_n": 197,
+  "without_n": 3579,
+  "with_rate": 0.5178,
+  "without_rate": 0.4881,
+  "risk_diff_pp": 0.5,
+  "ci_pp": [
+   -6.3,
+   7.4
+  ],
+  "holm_p": 1.0,
+  "signal": false
+ },
+ {
+  "label": "법정 공고기간 미달 (TIME-01S 탐지)",
+  "with_n": 93,
+  "without_n": 3578,
+  "with_rate": 0.3441,
+  "without_rate": 0.3728,
+  "risk_diff_pp": -5.0,
+  "ci_pp": [
+   -14.6,
+   4.6
+  ],
+  "holm_p": 1.0,
+  "signal": false
+ },
+ {
+  "label": "공고기간 10일 이하",
+  "with_n": 2127,
+  "without_n": 11089,
+  "with_rate": 0.3206,
+  "without_rate": 0.5481,
+  "risk_diff_pp": -17.4,
+  "ci_pp": [
+   -19.9,
+   -15.0
+  ],
+  "holm_p": 4.66e-44,
+  "signal": true
+ },
+ {
+  "label": "긴급·재공고 표시",
+  "with_n": 18642,
+  "without_n": 7838,
+  "with_rate": 0.5072,
+  "without_rate": 0.4856,
+  "risk_diff_pp": 4.4,
+  "ci_pp": [
+   3.1,
+   5.7
+  ],
+  "holm_p": 9.05e-10,
+  "signal": true
+ },
+ {
+  "label": "SW사업",
+  "with_n": 13256,
+  "without_n": 13193,
+  "with_rate": 0.5464,
+  "without_rate": 0.4548,
+  "risk_diff_pp": 5.2,
+  "ci_pp": [
+   3.9,
+   6.4
+  ],
+  "holm_p": 6.11e-15,
+  "signal": true
+ },
+ {
+  "label": "상용SW 직접구매 계획 누락 (SW-03S 탐지)",
+  "with_n": 129,
+  "without_n": 2766,
+  "with_rate": 0.4109,
+  "without_rate": 0.4472,
+  "risk_diff_pp": -3.7,
+  "ci_pp": [
+   -12.2,
+   4.8
+  ],
+  "holm_p": 1.0,
+  "signal": false
+ },
+ {
+  "label": "과업심의 언급 없음 (SW-02 탐지)",
+  "with_n": 192,
+  "without_n": 4271,
+  "with_rate": 0.4427,
+  "without_rate": 0.4505,
+  "risk_diff_pp": -7.6,
+  "ci_pp": [
+   -14.2,
+   -1.0
+  ],
+  "holm_p": 0.179,
+  "signal": false
+ },
+ {
+  "label": "정보통신공사업 등록 요구",
+  "with_n": 4822,
+  "without_n": 19765,
+  "with_rate": 0.4473,
+  "without_rate": 0.5142,
+  "risk_diff_pp": -3.8,
+  "ci_pp": [
+   -5.5,
+   -2.1
+  ],
+  "holm_p": 0.000119,
+  "signal": true
+ },
+ {
+  "label": "상주 근무 요구",
+  "with_n": 11495,
+  "without_n": 14954,
+  "with_rate": 0.4796,
+  "without_rate": 0.5169,
+  "risk_diff_pp": -3.4,
+  "ci_pp": [
+   -4.7,
+   -2.2
+  ],
+  "holm_p": 1.28e-06,
+  "signal": true
+ },
+ {
+  "label": "투입 인력 경력 요구",
+  "with_n": 1511,
+  "without_n": 22586,
+  "with_rate": 0.497,
+  "without_rate": 0.5033,
+  "risk_diff_pp": -1.5,
+  "ci_pp": [
+   -4.0,
+   1.1
+  ],
+  "holm_p": 1.0,
+  "signal": false
+ },
+ {
+  "label": "특정 제품·모델 표기",
+  "with_n": 855,
+  "without_n": 18912,
+  "with_rate": 0.5392,
+  "without_rate": 0.5062,
+  "risk_diff_pp": 5.4,
+  "ci_pp": [
+   2.0,
+   8.8
+  ],
+  "holm_p": 0.0183,
+  "signal": true
+ }
+]

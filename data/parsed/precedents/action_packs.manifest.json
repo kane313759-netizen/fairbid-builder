@@ -1,0 +1,14 @@
+{
+ "notices": 49244,
+ "with_packs": 49200,
+ "errors": {
+  "EMPTY_TEXT": 44,
+  "ValueError: day is out of range for month": 38,
+  "NOT_FOUND": 2
+ },
+ "dropped": {
+  "pack": 4
+ },
+ "sha256": "004290493dba620dddf251d40025875a6b0fc12ea3e7b55bdf6aecda3cf99e17",
+ "notice_signals_sha256": "a320cc882f883bdf7c9f47ed105338782f0d7e61646a540bead614c333c92eff"
+}

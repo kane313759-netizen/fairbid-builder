@@ -1,0 +1,24 @@
+{
+ "joint_banned": {
+  "ci_pp": [
+   -0.5,
+   3.3
+  ],
+  "holm_p": 0.512,
+  "label": "공동계약 불허",
+  "risk_diff_pp": 1.4,
+  "signal": false,
+  "with_n": 3272
+ },
+ "restricted_competition": {
+  "ci_pp": [
+   11.9,
+   16.0
+  ],
+  "holm_p": 1.13e-39,
+  "label": "제한경쟁 (일반경쟁 대비)",
+  "risk_diff_pp": 14.0,
+  "signal": true,
+  "with_n": 9770
+ }
+}

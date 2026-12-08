@@ -1,0 +1,10 @@
+{
+ "notices": 41544,
+ "rows": 525173,
+ "sha256": "13448f645045591c63f8191e6cd632256a3ada856cb587dd373a467d32669f00",
+ "source": "api_raw/d (getOpengResultListInfoOpengCompt)",
+ "dropped_fields": [
+  "prcbdrCeoNm",
+  "prcbdrBizno"
+ ]
+}

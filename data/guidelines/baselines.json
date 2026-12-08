@@ -1,0 +1,788 @@
+{
+ "coarse": {
+  "10억+|기타": {
+   "avg_participants": 5.87,
+   "failed": 548,
+   "failed_rate": 0.4335,
+   "healthy": {
+    "certification_requirement_share": 0.0426,
+    "experience_amount_requirement_share": 0.0239,
+    "joint_contract_ban_share": 0.2553,
+    "median_notice_days": 24.0,
+    "projects": 376,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 3,
+   "participants_n": 715,
+   "private_switch_rate": 0.3188,
+   "projects": 1264
+  },
+  "10억+|협상": {
+   "avg_participants": 3.08,
+   "failed": 1013,
+   "failed_rate": 0.4995,
+   "healthy": {
+    "certification_requirement_share": 0.0255,
+    "experience_amount_requirement_share": 0.0157,
+    "joint_contract_ban_share": 0.3039,
+    "median_notice_days": 26,
+    "projects": 510,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 3.0,
+   "participants_n": 1010,
+   "private_switch_rate": 0.2998,
+   "projects": 2028
+  },
+  "1~2.3억|기타": {
+   "avg_participants": 15.39,
+   "failed": 1185,
+   "failed_rate": 0.3824,
+   "healthy": {
+    "certification_requirement_share": 0.0384,
+    "experience_amount_requirement_share": 0.0064,
+    "joint_contract_ban_share": 0.1209,
+    "median_notice_days": 9.0,
+    "projects": 1249,
+    "region_requirement_share": 0.2138
+   },
+   "median_participants": 4,
+   "participants_n": 1911,
+   "private_switch_rate": 0.2033,
+   "projects": 3099
+  },
+  "1~2.3억|협상": {
+   "avg_participants": 3.22,
+   "failed": 2124,
+   "failed_rate": 0.493,
+   "healthy": {
+    "certification_requirement_share": 0.0414,
+    "experience_amount_requirement_share": 0.0067,
+    "joint_contract_ban_share": 0.2252,
+    "median_notice_days": 15.0,
+    "projects": 1039,
+    "region_requirement_share": 0.0164
+   },
+   "median_participants": 2.0,
+   "participants_n": 2172,
+   "private_switch_rate": 0.2275,
+   "projects": 4308
+  },
+  "2.3~10억|기타": {
+   "avg_participants": 10.78,
+   "failed": 1429,
+   "failed_rate": 0.4322,
+   "healthy": {
+    "certification_requirement_share": 0.0507,
+    "experience_amount_requirement_share": 0.03,
+    "joint_contract_ban_share": 0.123,
+    "median_notice_days": 15.0,
+    "projects": 1065,
+    "region_requirement_share": 0.0995
+   },
+   "median_participants": 3,
+   "participants_n": 1871,
+   "private_switch_rate": 0.2692,
+   "projects": 3306
+  },
+  "2.3~10억|협상": {
+   "avg_participants": 3.11,
+   "failed": 2319,
+   "failed_rate": 0.4663,
+   "healthy": {
+    "certification_requirement_share": 0.0462,
+    "experience_amount_requirement_share": 0.0055,
+    "joint_contract_ban_share": 0.1544,
+    "median_notice_days": 21.0,
+    "projects": 1276,
+    "region_requirement_share": 0.011
+   },
+   "median_participants": 2.0,
+   "participants_n": 2644,
+   "private_switch_rate": 0.2365,
+   "projects": 4973
+  },
+  "<1억|기타": {
+   "avg_participants": 6.36,
+   "failed": 1766,
+   "failed_rate": 0.595,
+   "healthy": {
+    "certification_requirement_share": 0.0594,
+    "experience_amount_requirement_share": 0.0116,
+    "joint_contract_ban_share": 0.3101,
+    "median_notice_days": 11,
+    "projects": 690,
+    "region_requirement_share": 0.0841
+   },
+   "median_participants": 3,
+   "participants_n": 1199,
+   "private_switch_rate": 0.156,
+   "projects": 2968
+  },
+  "<1억|협상": {
+   "avg_participants": 3.05,
+   "failed": 2859,
+   "failed_rate": 0.6349,
+   "healthy": {
+    "certification_requirement_share": 0.0472,
+    "experience_amount_requirement_share": 0.004,
+    "joint_contract_ban_share": 0.3275,
+    "median_notice_days": 13.0,
+    "projects": 742,
+    "region_requirement_share": 0.0175
+   },
+   "median_participants": 2,
+   "participants_n": 1625,
+   "private_switch_rate": 0.1781,
+   "projects": 4503
+  },
+  "unknown|기타": {
+   "avg_participants": 2.32,
+   "failed": 33,
+   "failed_rate": 0.6346,
+   "healthy": null,
+   "median_participants": 2,
+   "participants_n": 19,
+   "private_switch_rate": 0.0,
+   "projects": 52
+  }
+ },
+ "method": "docs/ANALYSIS_PLAN.md 3절. 사업마다 첫 공고, 수의·견적 제외, 유찰은 하한값",
+ "min_projects": 30,
+ "side": {
+  "감리·컨설팅|10억+": {
+   "avg_participants": 2.88,
+   "failed": 16,
+   "failed_rate": 0.3265,
+   "healthy": null,
+   "median_participants": 3,
+   "participants_n": 33,
+   "private_switch_rate": 0.2449,
+   "projects": 49
+  },
+  "감리·컨설팅|1~2.3억": {
+   "avg_participants": 5.22,
+   "failed": 203,
+   "failed_rate": 0.2108,
+   "healthy": {
+    "certification_requirement_share": 0.0088,
+    "experience_amount_requirement_share": 0.007,
+    "joint_contract_ban_share": 0.2513,
+    "median_notice_days": 15.0,
+    "projects": 569,
+    "region_requirement_share": 0.0018
+   },
+   "median_participants": 4.0,
+   "participants_n": 758,
+   "private_switch_rate": 0.1059,
+   "projects": 963
+  },
+  "감리·컨설팅|2.3~10억": {
+   "avg_participants": 4.35,
+   "failed": 106,
+   "failed_rate": 0.1828,
+   "healthy": {
+    "certification_requirement_share": 0.0108,
+    "experience_amount_requirement_share": 0.0054,
+    "joint_contract_ban_share": 0.2102,
+    "median_notice_days": 22,
+    "projects": 371,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 4.0,
+   "participants_n": 474,
+   "private_switch_rate": 0.1,
+   "projects": 580
+  },
+  "감리·컨설팅|<1억": {
+   "avg_participants": 4.8,
+   "failed": 371,
+   "failed_rate": 0.3817,
+   "healthy": {
+    "certification_requirement_share": 0.0134,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.3984,
+    "median_notice_days": 13,
+    "projects": 374,
+    "region_requirement_share": 0.0027
+   },
+   "median_participants": 3.0,
+   "participants_n": 598,
+   "private_switch_rate": 0.1276,
+   "projects": 972
+  },
+  "감리·컨설팅|전체": {
+   "avg_participants": 4.82,
+   "failed": 697,
+   "failed_rate": 0.2716,
+   "healthy": {
+    "certification_requirement_share": 0.0105,
+    "experience_amount_requirement_share": 0.0045,
+    "joint_contract_ban_share": 0.2819,
+    "median_notice_days": 15.0,
+    "projects": 1334,
+    "region_requirement_share": 0.0015
+   },
+   "median_participants": 3.0,
+   "participants_n": 1864,
+   "private_switch_rate": 0.1154,
+   "projects": 2566
+  }
+ },
+ "strata": {
+  "10억+|기타|central": {
+   "avg_participants": 6.65,
+   "failed": 215,
+   "failed_rate": 0.4897,
+   "healthy": {
+    "certification_requirement_share": 0.0901,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.1892,
+    "median_notice_days": 22,
+    "projects": 111,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 2.0,
+   "participants_n": 224,
+   "private_switch_rate": 0.451,
+   "projects": 439
+  },
+  "10억+|기타|local": {
+   "avg_participants": 8.8,
+   "failed": 86,
+   "failed_rate": 0.3613,
+   "healthy": {
+    "certification_requirement_share": 0.038,
+    "experience_amount_requirement_share": 0.0506,
+    "joint_contract_ban_share": 0.0,
+    "median_notice_days": 21.0,
+    "projects": 79,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 3.0,
+   "participants_n": 152,
+   "private_switch_rate": 0.1723,
+   "projects": 238
+  },
+  "10억+|기타|other": {
+   "avg_participants": 3.16,
+   "failed": 144,
+   "failed_rate": 0.4557,
+   "healthy": {
+    "certification_requirement_share": 0.0227,
+    "experience_amount_requirement_share": 0.0455,
+    "joint_contract_ban_share": 0.4091,
+    "median_notice_days": 26,
+    "projects": 88,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 3,
+   "participants_n": 171,
+   "private_switch_rate": 0.2753,
+   "projects": 316
+  },
+  "10억+|기타|public_corp": {
+   "avg_participants": 4.93,
+   "failed": 103,
+   "failed_rate": 0.3801,
+   "healthy": {
+    "certification_requirement_share": 0.0102,
+    "experience_amount_requirement_share": 0.0102,
+    "joint_contract_ban_share": 0.398,
+    "median_notice_days": 26.5,
+    "projects": 98,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 3.0,
+   "participants_n": 168,
+   "private_switch_rate": 0.2841,
+   "projects": 271
+  },
+  "10억+|협상|central": {
+   "avg_participants": 2.97,
+   "failed": 366,
+   "failed_rate": 0.5856,
+   "healthy": {
+    "certification_requirement_share": 0.0,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.3445,
+    "median_notice_days": 26,
+    "projects": 119,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 2.0,
+   "participants_n": 258,
+   "private_switch_rate": 0.4448,
+   "projects": 625
+  },
+  "10억+|협상|local": {
+   "avg_participants": 2.85,
+   "failed": 148,
+   "failed_rate": 0.4418,
+   "healthy": {
+    "certification_requirement_share": 0.0723,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.0,
+    "median_notice_days": 21.0,
+    "projects": 83,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 2,
+   "participants_n": 185,
+   "private_switch_rate": 0.1582,
+   "projects": 335
+  },
+  "10억+|협상|other": {
+   "avg_participants": 3.07,
+   "failed": 302,
+   "failed_rate": 0.4992,
+   "healthy": {
+    "certification_requirement_share": 0.0392,
+    "experience_amount_requirement_share": 0.0392,
+    "joint_contract_ban_share": 0.3072,
+    "median_notice_days": 27.5,
+    "projects": 153,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 3,
+   "participants_n": 301,
+   "private_switch_rate": 0.2364,
+   "projects": 605
+  },
+  "10억+|협상|public_corp": {
+   "avg_participants": 3.37,
+   "failed": 197,
+   "failed_rate": 0.4255,
+   "healthy": {
+    "certification_requirement_share": 0.0065,
+    "experience_amount_requirement_share": 0.0129,
+    "joint_contract_ban_share": 0.4323,
+    "median_notice_days": 26.0,
+    "projects": 155,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 3.0,
+   "participants_n": 266,
+   "private_switch_rate": 0.2894,
+   "projects": 463
+  },
+  "1~2.3억|기타|central": {
+   "avg_participants": 7.08,
+   "failed": 241,
+   "failed_rate": 0.5031,
+   "healthy": {
+    "certification_requirement_share": 0.0233,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.2403,
+    "median_notice_days": 16.0,
+    "projects": 129,
+    "region_requirement_share": 0.0155
+   },
+   "median_participants": 3.0,
+   "participants_n": 238,
+   "private_switch_rate": 0.4489,
+   "projects": 479
+  },
+  "1~2.3억|기타|local": {
+   "avg_participants": 23.05,
+   "failed": 329,
+   "failed_rate": 0.2476,
+   "healthy": {
+    "certification_requirement_share": 0.041,
+    "experience_amount_requirement_share": 0.0014,
+    "joint_contract_ban_share": 0.0,
+    "median_notice_days": 8.0,
+    "projects": 708,
+    "region_requirement_share": 0.3333
+   },
+   "median_participants": 8.0,
+   "participants_n": 998,
+   "private_switch_rate": 0.1061,
+   "projects": 1329
+  },
+  "1~2.3억|기타|other": {
+   "avg_participants": 5.35,
+   "failed": 491,
+   "failed_rate": 0.496,
+   "healthy": {
+    "certification_requirement_share": 0.0557,
+    "experience_amount_requirement_share": 0.0244,
+    "joint_contract_ban_share": 0.2962,
+    "median_notice_days": 13.0,
+    "projects": 287,
+    "region_requirement_share": 0.0941
+   },
+   "median_participants": 3.0,
+   "participants_n": 498,
+   "private_switch_rate": 0.201,
+   "projects": 990
+  },
+  "1~2.3억|기타|public_corp": {
+   "avg_participants": 11.59,
+   "failed": 124,
+   "failed_rate": 0.412,
+   "healthy": {
+    "certification_requirement_share": 0.0,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.28,
+    "median_notice_days": 15.0,
+    "projects": 125,
+    "region_requirement_share": 0.016
+   },
+   "median_participants": 3,
+   "participants_n": 177,
+   "private_switch_rate": 0.2492,
+   "projects": 301
+  },
+  "1~2.3억|협상|central": {
+   "avg_participants": 3.46,
+   "failed": 394,
+   "failed_rate": 0.4968,
+   "healthy": {
+    "certification_requirement_share": 0.0047,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.229,
+    "median_notice_days": 18.0,
+    "projects": 214,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 3,
+   "participants_n": 397,
+   "private_switch_rate": 0.3619,
+   "projects": 793
+  },
+  "1~2.3억|협상|local": {
+   "avg_participants": 2.77,
+   "failed": 564,
+   "failed_rate": 0.4816,
+   "healthy": {
+    "certification_requirement_share": 0.0892,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.0,
+    "median_notice_days": 15.0,
+    "projects": 213,
+    "region_requirement_share": 0.061
+   },
+   "median_participants": 2.0,
+   "participants_n": 606,
+   "private_switch_rate": 0.1973,
+   "projects": 1171
+  },
+  "1~2.3억|협상|other": {
+   "avg_participants": 3.2,
+   "failed": 921,
+   "failed_rate": 0.5272,
+   "healthy": {
+    "certification_requirement_share": 0.0532,
+    "experience_amount_requirement_share": 0.0127,
+    "joint_contract_ban_share": 0.2532,
+    "median_notice_days": 14.0,
+    "projects": 395,
+    "region_requirement_share": 0.0101
+   },
+   "median_participants": 2,
+   "participants_n": 817,
+   "private_switch_rate": 0.1872,
+   "projects": 1747
+  },
+  "1~2.3억|협상|public_corp": {
+   "avg_participants": 3.76,
+   "failed": 245,
+   "failed_rate": 0.4104,
+   "healthy": {
+    "certification_requirement_share": 0.0092,
+    "experience_amount_requirement_share": 0.0092,
+    "joint_contract_ban_share": 0.3917,
+    "median_notice_days": 14.5,
+    "projects": 217,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 3.0,
+   "participants_n": 352,
+   "private_switch_rate": 0.2261,
+   "projects": 597
+  },
+  "2.3~10억|기타|central": {
+   "avg_participants": 10.19,
+   "failed": 402,
+   "failed_rate": 0.5346,
+   "healthy": {
+    "certification_requirement_share": 0.06,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.185,
+    "median_notice_days": 22.0,
+    "projects": 200,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 3.0,
+   "participants_n": 348,
+   "private_switch_rate": 0.4867,
+   "projects": 752
+  },
+  "2.3~10억|기타|local": {
+   "avg_participants": 15.89,
+   "failed": 339,
+   "failed_rate": 0.2987,
+   "healthy": {
+    "certification_requirement_share": 0.0576,
+    "experience_amount_requirement_share": 0.032,
+    "joint_contract_ban_share": 0.0,
+    "median_notice_days": 8,
+    "projects": 469,
+    "region_requirement_share": 0.2217
+   },
+   "median_participants": 3.0,
+   "participants_n": 792,
+   "private_switch_rate": 0.1339,
+   "projects": 1135
+  },
+  "2.3~10억|기타|other": {
+   "avg_participants": 3.81,
+   "failed": 513,
+   "failed_rate": 0.511,
+   "healthy": {
+    "certification_requirement_share": 0.0558,
+    "experience_amount_requirement_share": 0.0637,
+    "joint_contract_ban_share": 0.2151,
+    "median_notice_days": 19,
+    "projects": 251,
+    "region_requirement_share": 0.004
+   },
+   "median_participants": 3,
+   "participants_n": 491,
+   "private_switch_rate": 0.2341,
+   "projects": 1004
+  },
+  "2.3~10억|기타|public_corp": {
+   "avg_participants": 9.05,
+   "failed": 175,
+   "failed_rate": 0.4217,
+   "healthy": {
+    "certification_requirement_share": 0.0069,
+    "experience_amount_requirement_share": 0.0069,
+    "joint_contract_ban_share": 0.2759,
+    "median_notice_days": 22.0,
+    "projects": 145,
+    "region_requirement_share": 0.0069
+   },
+   "median_participants": 3.0,
+   "participants_n": 240,
+   "private_switch_rate": 0.3301,
+   "projects": 415
+  },
+  "2.3~10억|협상|central": {
+   "avg_participants": 3.05,
+   "failed": 571,
+   "failed_rate": 0.486,
+   "healthy": {
+    "certification_requirement_share": 0.0227,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.1786,
+    "median_notice_days": 22.0,
+    "projects": 308,
+    "region_requirement_share": 0.0032
+   },
+   "median_participants": 3.0,
+   "participants_n": 602,
+   "private_switch_rate": 0.3523,
+   "projects": 1175
+  },
+  "2.3~10억|협상|local": {
+   "avg_participants": 2.8,
+   "failed": 587,
+   "failed_rate": 0.4332,
+   "healthy": {
+    "certification_requirement_share": 0.0997,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.0,
+    "median_notice_days": 20.0,
+    "projects": 301,
+    "region_requirement_share": 0.0432
+   },
+   "median_participants": 2.0,
+   "participants_n": 766,
+   "private_switch_rate": 0.1461,
+   "projects": 1355
+  },
+  "2.3~10억|협상|other": {
+   "avg_participants": 3.06,
+   "failed": 841,
+   "failed_rate": 0.5217,
+   "healthy": {
+    "certification_requirement_share": 0.042,
+    "experience_amount_requirement_share": 0.0196,
+    "joint_contract_ban_share": 0.1709,
+    "median_notice_days": 21,
+    "projects": 357,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 2.0,
+   "participants_n": 766,
+   "private_switch_rate": 0.2072,
+   "projects": 1612
+  },
+  "2.3~10억|협상|public_corp": {
+   "avg_participants": 3.74,
+   "failed": 320,
+   "failed_rate": 0.3851,
+   "healthy": {
+    "certification_requirement_share": 0.0226,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.2613,
+    "median_notice_days": 22,
+    "projects": 310,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 3.0,
+   "participants_n": 510,
+   "private_switch_rate": 0.2768,
+   "projects": 831
+  },
+  "<1억|기타|central": {
+   "avg_participants": 7.12,
+   "failed": 255,
+   "failed_rate": 0.5247,
+   "healthy": {
+    "certification_requirement_share": 0.0645,
+    "experience_amount_requirement_share": 0.0081,
+    "joint_contract_ban_share": 0.4758,
+    "median_notice_days": 11,
+    "projects": 124,
+    "region_requirement_share": 0.0968
+   },
+   "median_participants": 3,
+   "participants_n": 229,
+   "private_switch_rate": 0.2737,
+   "projects": 486
+  },
+  "<1억|기타|local": {
+   "avg_participants": 8.34,
+   "failed": 288,
+   "failed_rate": 0.5669,
+   "healthy": {
+    "certification_requirement_share": 0.1049,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.0,
+    "median_notice_days": 8,
+    "projects": 143,
+    "region_requirement_share": 0.2378
+   },
+   "median_participants": 3.0,
+   "participants_n": 220,
+   "private_switch_rate": 0.0886,
+   "projects": 508
+  },
+  "<1억|기타|other": {
+   "avg_participants": 4.5,
+   "failed": 1079,
+   "failed_rate": 0.6381,
+   "healthy": {
+    "certification_requirement_share": 0.045,
+    "experience_amount_requirement_share": 0.021,
+    "joint_contract_ban_share": 0.3544,
+    "median_notice_days": 11.0,
+    "projects": 333,
+    "region_requirement_share": 0.036
+   },
+   "median_participants": 3,
+   "participants_n": 611,
+   "private_switch_rate": 0.1313,
+   "projects": 1691
+  },
+  "<1억|기타|public_corp": {
+   "avg_participants": 10.14,
+   "failed": 144,
+   "failed_rate": 0.5088,
+   "healthy": {
+    "certification_requirement_share": 0.0333,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.4111,
+    "median_notice_days": 12,
+    "projects": 90,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 3,
+   "participants_n": 139,
+   "private_switch_rate": 0.2226,
+   "projects": 283
+  },
+  "<1억|협상|central": {
+   "avg_participants": 3.25,
+   "failed": 462,
+   "failed_rate": 0.6252,
+   "healthy": {
+    "certification_requirement_share": 0.0515,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.3676,
+    "median_notice_days": 13.0,
+    "projects": 136,
+    "region_requirement_share": 0.0074
+   },
+   "median_participants": 2,
+   "participants_n": 273,
+   "private_switch_rate": 0.2936,
+   "projects": 739
+  },
+  "<1억|협상|local": {
+   "avg_participants": 2.63,
+   "failed": 344,
+   "failed_rate": 0.6478,
+   "healthy": {
+    "certification_requirement_share": 0.1,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.0,
+    "median_notice_days": 13.0,
+    "projects": 70,
+    "region_requirement_share": 0.1
+   },
+   "median_participants": 2,
+   "participants_n": 185,
+   "private_switch_rate": 0.1017,
+   "projects": 531
+  },
+  "<1억|협상|other": {
+   "avg_participants": 3.07,
+   "failed": 1754,
+   "failed_rate": 0.6339,
+   "healthy": {
+    "certification_requirement_share": 0.0463,
+    "experience_amount_requirement_share": 0.0066,
+    "joint_contract_ban_share": 0.3458,
+    "median_notice_days": 12,
+    "projects": 454,
+    "region_requirement_share": 0.011
+   },
+   "median_participants": 2.0,
+   "participants_n": 1000,
+   "private_switch_rate": 0.1489,
+   "projects": 2767
+  },
+  "<1억|협상|public_corp": {
+   "avg_participants": 3.02,
+   "failed": 299,
+   "failed_rate": 0.6416,
+   "healthy": {
+    "certification_requirement_share": 0.0,
+    "experience_amount_requirement_share": 0.0,
+    "joint_contract_ban_share": 0.439,
+    "median_notice_days": 13,
+    "projects": 82,
+    "region_requirement_share": 0.0
+   },
+   "median_participants": 2,
+   "participants_n": 167,
+   "private_switch_rate": 0.2554,
+   "projects": 466
+  },
+  "unknown|기타|other": {
+   "avg_participants": 2.39,
+   "failed": 33,
+   "failed_rate": 0.6471,
+   "healthy": null,
+   "median_participants": 2.0,
+   "participants_n": 18,
+   "private_switch_rate": 0.0,
+   "projects": 51
+  }
+ }
+}

@@ -1,0 +1,317 @@
+{
+  "attachments": {
+    "LCA-AWARD": {
+      "fl_seq": "171198839",
+      "sha256": "da0951a47e7325c2bb32e79e48ef4ba4f701a0639ed0714b07d1a8a94c7a7791",
+      "skipped_blocks": {
+        "addendum": 185,
+        "annex": 509,
+        "divider": 28,
+        "front": 19
+      },
+      "units": 410
+    },
+    "LCA-STD": {
+      "fl_seq": "171129903",
+      "sha256": "bd5dc04e524375fc7647034653b05463f9f479d71106e5cac9d26e950a84d182",
+      "skipped_blocks": {
+        "addendum": 199,
+        "annex": 22,
+        "divider": 24,
+        "front": 17
+      },
+      "units": 563
+    }
+  },
+  "corpus_version": "law-2026-12-02c",
+  "empty_body": [],
+  "files": {
+    "BAI-CONSULT.jsonl": {
+      "chunks": 1279,
+      "max_chars": 1200,
+      "sha256": "e8eedeb1c18b935c29b8a5fee1c1389078a38ffc60f56069d021d68d2352bc5c"
+    },
+    "DIALOGUE-STD.jsonl": {
+      "chunks": 37,
+      "max_chars": 543,
+      "sha256": "45e0acf099b0ac7234a1a82b3b96a76970909a971380638cd2e7d9845a1082e1"
+    },
+    "EGOV-DEC.jsonl": {
+      "chunks": 344,
+      "max_chars": 729,
+      "sha256": "0aea513b4c2bbd31731d5c20320406c12da3bc6b62b8f2c62c2690b0e92e5e0e"
+    },
+    "EGOV-RULE.jsonl": {
+      "chunks": 11,
+      "max_chars": 431,
+      "sha256": "57ddaa828bc9e8b8776b7f10c54e4e27019bbacd36ee02a41031aa4c9d117452"
+    },
+    "EGOV.jsonl": {
+      "chunks": 326,
+      "max_chars": 654,
+      "sha256": "0fad7106314ff04a30f1cb55d049e669dabc4996cd0a91ca2af9beb17e9b5501"
+    },
+    "GOODS-BID.jsonl": {
+      "chunks": 71,
+      "max_chars": 780,
+      "sha256": "1d2edda4f04a331c1220587fd75d82864837377952d38cd81ec72cf0ddac74fb"
+    },
+    "GOODS-COND.jsonl": {
+      "chunks": 121,
+      "max_chars": 794,
+      "sha256": "a83358231843bf7e64a5cd7ea1c8ff4add5bd2829da8c2d166b23e5ff29e5962"
+    },
+    "GOV-BID-STD.jsonl": {
+      "chunks": 351,
+      "max_chars": 1200,
+      "sha256": "a08032c07221edd0b171f62cf0efc94df6a54a3f180645a42c5f664032592097"
+    },
+    "INTERP-MOLEG.jsonl": {
+      "chunks": 1240,
+      "max_chars": 1200,
+      "sha256": "e118be14b75d40027817f8984e764aefc47ebbd7f965cec7ab7069a41d790e16"
+    },
+    "INTERP-PPS.jsonl": {
+      "chunks": 1818,
+      "max_chars": 1200,
+      "sha256": "75360ad460887c8d63915bf558bc799d7e48b30787b82f79531c8994c8a0f9de"
+    },
+    "JOINT-STD.jsonl": {
+      "chunks": 40,
+      "max_chars": 552,
+      "sha256": "e3d5c129b7b700de3c9399ae2633aa760960d4c0bc745ebed3aea36644a46ebe"
+    },
+    "KCA-AMOUNT-2023.jsonl": {
+      "chunks": 2,
+      "max_chars": 938,
+      "sha256": "75e0e7748951511dd0c166c45c34ad2a7528d7f8c07aac4187722bca8598d02f"
+    },
+    "KCA-AMOUNT-2025.jsonl": {
+      "chunks": 2,
+      "max_chars": 1033,
+      "sha256": "83fca38e4038ae4416ec60e9d28f4e2123ff436df36801f0f7ff1671a0497b0d"
+    },
+    "KCA-AMOUNT.jsonl": {
+      "chunks": 2,
+      "max_chars": 948,
+      "sha256": "54881c7090145a27a9604302125284b3118127f8ee78bb50c35254ff7c6d3c68"
+    },
+    "KCA-DEC.jsonl": {
+      "chunks": 446,
+      "max_chars": 1160,
+      "sha256": "59e37b0fd2490f1c01d979967e6dc23d279bd579ea9c484ef1a76f9ec2e34bba"
+    },
+    "KCA-RULE.jsonl": {
+      "chunks": 192,
+      "max_chars": 1196,
+      "sha256": "aa5c84a8f1bfe7d74e1c4631d196310de25ed38f46f4eea753e37601c43e8852"
+    },
+    "KCA.jsonl": {
+      "chunks": 113,
+      "max_chars": 409,
+      "sha256": "a72162e5d2ddc55b02f76c919b7fc61e4e93f3ebf86a5baf34ccc3a06edf1e79"
+    },
+    "LCA-AWARD.jsonl": {
+      "chunks": 742,
+      "max_chars": 1200,
+      "sha256": "61b9a3e90ae8c31361723841a406896f3463d52ce1a055f2ae432152cd2dccee"
+    },
+    "LCA-CM-COND.jsonl": {
+      "chunks": 51,
+      "max_chars": 374,
+      "sha256": "7a7bec4b81fcb0eb99659eb53bceb294d2c903b7aeabc4a13bb507e667fb4fda"
+    },
+    "LCA-DEC.jsonl": {
+      "chunks": 526,
+      "max_chars": 1129,
+      "sha256": "173744a59856554c586ed60c673c739b7532cf04b29ab00fecab5bb2069047ff"
+    },
+    "LCA-DES-COND.jsonl": {
+      "chunks": 60,
+      "max_chars": 374,
+      "sha256": "d30bdea2e3b8b8c75f8d22076f1b432eb4242c642e820d131dbf040671de9721"
+    },
+    "LCA-EDEV-OP.jsonl": {
+      "chunks": 20,
+      "max_chars": 511,
+      "sha256": "f5d387d18675e376db8704f51a9cce72850039e1b1f8c3836601ff7b97ef0231"
+    },
+    "LCA-EDEV.jsonl": {
+      "chunks": 1,
+      "max_chars": 1020,
+      "sha256": "df241385be0f3df5a2436746f9572a8fd73e160d9e184fd8f9fb533395314988"
+    },
+    "LCA-INTL.jsonl": {
+      "chunks": 3,
+      "max_chars": 1200,
+      "sha256": "795143fca94657880c321577f3c76dab83347b749dfbf2799889549d1571fd71"
+    },
+    "LCA-RULE.jsonl": {
+      "chunks": 188,
+      "max_chars": 1187,
+      "sha256": "ff8e31cde8c0e006f465f950ae78da1430b21f2fa9ad2823d4678285cd8ab1c8"
+    },
+    "LCA-STD.jsonl": {
+      "chunks": 894,
+      "max_chars": 1200,
+      "sha256": "70b9761e24556aa5cdd19b562578744ede9cff5a856bbb1a8f67e82ad8592bfa"
+    },
+    "LCA-VULN.jsonl": {
+      "chunks": 1,
+      "max_chars": 377,
+      "sha256": "cdf03bb004bfef753e4e3c99d8dc4925a7a27b38868e9768e456be0d10d477fa"
+    },
+    "LCA.jsonl": {
+      "chunks": 165,
+      "max_chars": 588,
+      "sha256": "d46a42e5cbcab1425f76dd0aa2630cdd8cb455567a3254e522bc1cb3d1ceeb5f"
+    },
+    "NEGO-STD.jsonl": {
+      "chunks": 45,
+      "max_chars": 611,
+      "sha256": "0f3facbcc11d61620c24d0cf36950b9676c3ea921a7d04b06d850fc477f21924"
+    },
+    "PPSA-DEC.jsonl": {
+      "chunks": 213,
+      "max_chars": 783,
+      "sha256": "6bb632c69457f3b332105a86d7f99a8ba9f63b47cae5cc646978e1587db97591"
+    },
+    "PPSA-RULE.jsonl": {
+      "chunks": 38,
+      "max_chars": 464,
+      "sha256": "c087e70d5796e74ed7435fe8702da160bd4413946c10f43595161f5c0d11e19b"
+    },
+    "PPSA.jsonl": {
+      "chunks": 126,
+      "max_chars": 543,
+      "sha256": "fc2e343991a92cab66c47439b5f308351b7223c14e5de223bf655b97ed7382e3"
+    },
+    "PQ-STD.jsonl": {
+      "chunks": 40,
+      "max_chars": 736,
+      "sha256": "02d124ffd75f0e551fea89f72dfc9f8f767d750703fc67982b77548ae5961a7b"
+    },
+    "PREC.jsonl": {
+      "chunks": 5622,
+      "max_chars": 1200,
+      "sha256": "af1083affa1bc63d0bce68bce1350a8659b6957403dce7bc7beb2acb5a7d6bb1"
+    },
+    "PRICE-STD.jsonl": {
+      "chunks": 154,
+      "max_chars": 901,
+      "sha256": "043eac17384649eb61008c8c5cf529613753c729f8daf19ce1e52c07f2bae3ff"
+    },
+    "QUAL-STD.jsonl": {
+      "chunks": 38,
+      "max_chars": 909,
+      "sha256": "79c839447f6049dc9c86f7db30138d79ff53314fa8416eb6ba0893af6f82edb1"
+    },
+    "SME-DEC.jsonl": {
+      "chunks": 150,
+      "max_chars": 1148,
+      "sha256": "b361145a2b1b398014feb29522a33416849966d827174915cf4864874540ee62"
+    },
+    "SME-RULE.jsonl": {
+      "chunks": 57,
+      "max_chars": 516,
+      "sha256": "c153da079eb90725fe11d76f0a79ddcf45c3c47a2f1a15671d1bd86b6f76c5da"
+    },
+    "SME.jsonl": {
+      "chunks": 178,
+      "max_chars": 1187,
+      "sha256": "844582459952a14b862feec13752cf777f9d274057bc079ff2fd0bfee95fb466"
+    },
+    "SVC-BID.jsonl": {
+      "chunks": 68,
+      "max_chars": 725,
+      "sha256": "531b362e8f34e102e94116c18eda42e290748a8253f0475af6b9d7c344a21545"
+    },
+    "SVC-COND.jsonl": {
+      "chunks": 245,
+      "max_chars": 1087,
+      "sha256": "d73b84864dbb2b44b3d2851e1fbcc21c29c20930d64efdb25c11a05a9b5d2265"
+    },
+    "SVC-EVAL.jsonl": {
+      "chunks": 26,
+      "max_chars": 332,
+      "sha256": "bc10d24473ae1f03ce0df836081e47254af3c3aa0bc1cf144087929e3d4d6ae1"
+    },
+    "SW-ACT-DEC.jsonl": {
+      "chunks": 214,
+      "max_chars": 615,
+      "sha256": "6e9f1db274c036d71968955bda95068c4ac915365c2b3f7c9b57994b67ecfae5"
+    },
+    "SW-ACT-RULE.jsonl": {
+      "chunks": 54,
+      "max_chars": 361,
+      "sha256": "98ce363d491ecfa40d00cce733c09916b685c92b48b6d62da94084a830d62ada"
+    },
+    "SW-ACT.jsonl": {
+      "chunks": 247,
+      "max_chars": 544,
+      "sha256": "7857aedd5910bfa33e5c99a5ed9741ce2474f76748e41974e9f838cb73c7ade5"
+    },
+    "SW-CAREER.jsonl": {
+      "chunks": 50,
+      "max_chars": 462,
+      "sha256": "99a447d67bd4374995eb3b6989b86a39d0f3db14d915d2f119f5fe694444b2b2"
+    },
+    "SW-COMMITTEE.jsonl": {
+      "chunks": 24,
+      "max_chars": 307,
+      "sha256": "ae7bd6698923b669b332ec240c1d311257df663018aea9b91c86422c7496bf10"
+    },
+    "SW-MGMT.jsonl": {
+      "chunks": 108,
+      "max_chars": 700,
+      "sha256": "83b9d4f79841099b34767733804c54bc8339b182779c63cdcda117e7e68cb236"
+    },
+    "SW-SME.jsonl": {
+      "chunks": 54,
+      "max_chars": 725,
+      "sha256": "983e557de88103f6a62eaf178cdeb949c395c808ff601d6352c3423f0dceb17f"
+    },
+    "SW-WAGE-STAT.jsonl": {
+      "chunks": 1,
+      "max_chars": 189,
+      "sha256": "b5eb34691e8375116e53f9edc84c42bfc898ffe0336a7efe24127c2989221b2c"
+    },
+    "TOTAL-STD.jsonl": {
+      "chunks": 32,
+      "max_chars": 909,
+      "sha256": "c43f257fafb5e9c12c0771a9c028fe809e0d9a83cceba2921b8b2ce33c62c0a0"
+    },
+    "TURNKEY-STD.jsonl": {
+      "chunks": 45,
+      "max_chars": 449,
+      "sha256": "40b64d0b764bd202bf1db9efc1fe09c084e49c78a30bfd7bf7507fd8c624706b"
+    },
+    "WORK-BID.jsonl": {
+      "chunks": 88,
+      "max_chars": 584,
+      "sha256": "5590579956b4a342c2a365a70fd006fd9c4bae9a894d6744ffddc7e6ae7b1b96"
+    },
+    "WORK-COND.jsonl": {
+      "chunks": 277,
+      "max_chars": 860,
+      "sha256": "509ec0a16fdcd4fc4c9a528659e713fc4abbfcde0771959c5638c25c6f8496e4"
+    },
+    "WORK-EVAL.jsonl": {
+      "chunks": 38,
+      "max_chars": 692,
+      "sha256": "fe9b3690af8dec1a21fab8d4d12d0c933b1b24c2077114a78e836b460cdc49cb"
+    }
+  },
+  "sources_sha256": "401e97646f6828a97f410c5eaf0d2c76ef0c1fe3e6090a1c2930e147af84140e",
+  "stats": {
+    "case_docs:baiPvcs": 324,
+    "case_docs:expc": 329,
+    "case_docs:ppsCgmExpc": 953,
+    "case_docs:prec": 1067,
+    "case_empty:baiPvcs": 52,
+    "case_linked:baiPvcs": 45,
+    "case_linked:expc": 121,
+    "case_linked:ppsCgmExpc": 814,
+    "case_linked:prec": 72
+  }
+}

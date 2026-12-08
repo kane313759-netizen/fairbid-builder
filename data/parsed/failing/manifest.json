@@ -1,0 +1,10 @@
+{
+ "notices": 19872,
+ "kinds_last_round": {
+  "single": 16750,
+  "none": 2235,
+  "other": 887
+ },
+ "sha256": "2cd15d531f375be180109af280f65d202d66ca78714ad7a5117ee21d0ceb47e8",
+ "source": "api_raw/g (getOpengResultListInfoFailing nobidRsn)"
+}

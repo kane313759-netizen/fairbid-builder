@@ -1,0 +1,50 @@
+{
+ "brand_named": {
+  "ci_pp": [
+   2.0,
+   8.8
+  ],
+  "holm_p": 0.0183,
+  "label": "특정 제품·모델 표기",
+  "outcome": "유찰",
+  "risk_diff_pp": 5.4,
+  "signal": true,
+  "strata": "금액대·낙찰방법·기관 유형·유지관리 여부",
+  "with_n": 855,
+  "with_rate": 0.5392,
+  "within_maintenance": {
+   "ci_pp": [
+    1.3,
+    10.5
+   ],
+   "risk_diff_pp": 5.9,
+   "with_n": 461
+  },
+  "without_n": 18912,
+  "without_rate": 0.5062
+ },
+ "experience_one_third": {
+  "ci_pp": [
+   3.3,
+   15.0
+  ],
+  "holm_p": 0.0187,
+  "label": "실적 금액 ≥ 추정가격의 1/3",
+  "outcome": "유찰",
+  "risk_diff_pp": 9.2,
+  "signal": true,
+  "strata": "금액대·낙찰방법·기관 유형·유지관리 여부",
+  "with_n": 258,
+  "with_rate": 0.6318,
+  "within_maintenance": {
+   "ci_pp": [
+    -6.0,
+    11.8
+   ],
+   "risk_diff_pp": 2.9,
+   "with_n": 115
+  },
+  "without_n": 9966,
+  "without_rate": 0.5454
+ }
+}

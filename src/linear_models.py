@@ -18,7 +18,7 @@ INTERPRETATION_RULE = (
 # ── 입력 ──
 
 
-class MarketOutlookInput(s._Input):
+class MarketOutlookInput(s._Paged):
     notice_no: str | None = None
     agency_code: str | None = None
     agency_name: str | None = Field(None, max_length=50, description="기관 코드를 모를 때 기관명(예: 행정안전부, 청주시). 하나로 정해지지 않으면 후보를 돌려준다")
@@ -31,8 +31,6 @@ class MarketOutlookInput(s._Input):
     top: int = Field(10, ge=1, le=30, description="기관 순위에서 보여 줄 기관 수")
     # 12/7 꼬리물기 4차: 입찰 기업이 물어도 보고서 링크가 늘 발주자용이었다
     user_role: Literal["agency", "sme"] | None = Field(None, description="묻는 사람: agency=발주기관, sme=입찰 기업. 공고번호로 물을 때 보고서를 이 역할용으로 만든다(없으면 발주기관용)")
-    # 12/9 빌더 1.5.0: 플랫폼 안에서는 링크를 열 수 없어 보고서 파일 자체를 돌려준다. 응답이 늘 커지지 않게 요청할 때만
-    report_file: bool = Field(False, description="true 면 공고번호·주제 보고서를 한글(HWPX) 파일로 만들어 data.report_file(base64)로 함께 준다")
     topic: str | None = Field(None, max_length=30, description="주제별 공고 흐름을 볼 때(12/6): 생성형 AI, AI, 클라우드, 보안, 데이터, 디지털플랫폼정부, 챗봇 또는 "
                                                           "공고명 낱말(같은 뜻 표기·약어도 함께 찾음). 분기별 공고 수·비중·금액·사전규격 수와 연도별 기관 유형·낙찰 방법·유찰률. "
                                                           "rank_by(failed_rate·avg_participants)와 함께 넣으면 그 주제 공고로 좁힌 기관 순위(예: topic=감리)")
@@ -81,7 +79,7 @@ def _contract_method(v):
     return next((code for rx, code in _METHOD_KO if re.search(rx, v.strip(), re.I)), None)
 
 
-class SpecPrecedentsInput(s._Input):
+class SpecPrecedentsInput(s._Paged):
     notice_no: str | None = None
     clause_text: str | None = Field(None, max_length=2000)
     _ignored: list[str] = PrivateAttr(default_factory=list)
@@ -102,7 +100,7 @@ class SpecPrecedentsInput(s._Input):
 DRAFT_MAX = 20_000
 
 
-class ActionPackInput(s._Input):
+class ActionPackInput(s._Paged):
     """공고번호(나라장터에 올라간 공고) 또는 공고 전 초안 본문(draft_text) 중 하나 (12/3 초안 입력 추가)."""
 
     notice_no: str | None = Field(None, min_length=1)
@@ -117,8 +115,6 @@ class ActionPackInput(s._Input):
     question: str | None = Field(None, max_length=300, description=(
         "공고번호와 함께, 첨부(제안요청서·과업지시서 등)의 세부 내용을 물을 때 그 질문(예: '보안 조건', '과업 범위'). "
         "질문에 맞는 첨부 구절을 몇 개 찾아 attachment_passages 로 준다"))
-    # 12/9 빌더 1.5.0: 플랫폼 안에서는 링크를 열 수 없어 보고서 파일 자체를 돌려준다. 응답이 늘 커지지 않게 요청할 때만
-    report_file: bool = Field(False, description="true 면 공고번호·주제 보고서를 한글(HWPX) 파일로 만들어 data.report_file(base64)로 함께 준다")
     # 12/6 KIM: 도구는 4개 그대로, 행정 서류 초안 한글 파일은 이 도구의 출력 방식 하나로(넣으면 분석 없이 파일만 만든다)
     draft_document: DraftFileInput | None = Field(None, description=(
         "행정 서류 초안(제안요청서 절, 사전규격 공개 준비, 제출 서류 체크리스트, 제안서 목차·초안, 사전규격 의견서)의 절과 근거. "
@@ -476,22 +472,10 @@ class DraftFileInput(s._Input):
         return self
 
 
-class InlineFile(s._Model):
-    """결과에 넣는 파일 자체(12/9 빌더 1.5.0). data_base64 를 풀면 bytes 크기이고 sha256 이 같다."""
-
-    file_name: str
-    mime: str = "application/hwp+zip"
-    bytes: int
-    sha256: str
-    data_base64: str
-    note: str | None = None
-
-
 class DraftFile(s._Model):
     kind: str
     title: str
     download_url: str | None = Field(None, description="한글(HWPX) 파일 링크(PUBLIC_BASE_URL 이 있는 서버만). 7일 동안 열 수 있다")
-    file: InlineFile | None = Field(None, description="한글(HWPX) 파일 자체(base64)")
     file_name: str
     sections: int
     chars: int

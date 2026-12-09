@@ -163,6 +163,13 @@ class _Input(BaseModel):
         return sorted(str(k) for k in raw if k not in cls.model_fields)
 
 
+
+class _Paged(_Input):
+    """12/9 빌더 1.6.0: 결과가 6,000자 안으로 줄어 빠진 칸(data.more_sections)을 같은 입력에 section·page 를 더해 나눠 받는다."""
+
+    section: str | None = Field(None, max_length=60, description="같은 입력의 결과에서 따로 받을 칸 이름(기본 응답의 data.more_sections 에 있는 이름)")
+    page: int = Field(1, ge=1, le=99, description="section 이 여러 쪽일 때 쪽 번호(1부터)")
+
 class _Model(BaseModel):
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
 
@@ -244,7 +251,7 @@ class Envelope(_Model):
 # ── Tool 1. search_g2b_opportunities ─────────────────────────
 
 
-class SearchOpportunitiesInput(_Input):
+class SearchOpportunitiesInput(_Paged):
     keyword: str = Field(
         "", max_length=100,
         description="공고명 검색어. 쉼표=OR, 띄어쓰기=모두 포함(AND). AI·인공지능, ISP·정보화전략계획, 행안부·행정안전부처럼 같은 뜻 낱말과 기관 약칭은 함께 찾는다. "

@@ -204,16 +204,6 @@ def checks(data: dict[str, Any], known: Any = None) -> list[str]:
     return out
 
 
-def inline(name: str, blob: bytes) -> Any:
-    """파일 자체를 결과에 넣는 모양(12/9 빌더 1.5.0)."""
-    import base64
-
-    from src.linear_models import InlineFile
-
-    return InlineFile(file_name=name, bytes=len(blob), sha256=hashlib.sha256(blob).hexdigest(),
-                      data_base64=base64.b64encode(blob).decode("ascii"))
-
-
 def make(p: DraftFileInput, store: DraftStore, url: Any, known: Any = None) -> DraftFile:
     """초안 한글 파일 자체(base64)를 돌려준다. 공개 주소가 있는 서버면 7일 링크도 준다(url(key) 가 None 이면 링크 없음)."""
     data, hidden = payload(p)
@@ -234,9 +224,10 @@ def make(p: DraftFileInput, store: DraftStore, url: Any, known: Any = None) -> D
     if hidden:
         lines.append(f"연락처·번호 모양 {hidden}자를 〔연락처〕·〔번호〕로 가렸습니다.")
     lines += [f"확인 필요: {c}" for c in data["checks"]]
-    blob = render(data)
-    lines.append(f"파일: data.draft_file.file ({name}, {len(blob):,}바이트, base64)")
+    # 12/9 빌더 1.6.0: 결과가 6,000자에서 잘려 파일(base64)을 보낼 수 없다. 한글 파일은 같은 코드의 단독 스크립트
+    # (빌더 저장소 tools/jureup_hwpx.py)에 draft_document 와 같은 JSON 을 넣어 만든다
+    lines.append(f"한글 파일 이름: {name} (tools/jureup_hwpx.py 입력 = draft_document 와 같은 JSON)")
     if link:
         lines.append(f"내려받기(7일): {link}")
-    return DraftFile(kind=data["kind"], title=data["title"], download_url=link, file=inline(name, blob), file_name=name,
+    return DraftFile(kind=data["kind"], title=data["title"], download_url=link, file_name=name,
                      sections=len(data["sections"]), chars=chars, masked=hidden, display_text="\n".join(lines))

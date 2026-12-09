@@ -57,9 +57,6 @@ def with_charts(handler: Any) -> Any:
     return run
 
 
-# 결과에 넣는 보고서 파일의 최대 크기(base64 40KB = 30KB). 넘으면 차트를 뺀다(12/9 빌더 1.5.0)
-REPORT_FILE_MAX = 30 * 1024
-
 class RealTools:
     def __init__(
         self,
@@ -200,31 +197,6 @@ class RealTools:
         query = self.report_query(tool, params)
         if query and self.signer is not None and (url := self.signer.url(query)):
             body["meta"]["report_url"] = url
-        # 12/9 빌더 1.5.0: 링크를 열 수 없는 플랫폼을 위해, 요청하면 보고서 파일 자체를 넣는다(결과 해시도 다시 잰다)
-        if getattr(params, "report_file", False) and body["ok"]:
-            from src.draft_file import inline
-            from src.injection import neutralize
-            from src.envelope import result_hash
-
-            from src.hwpx_writer import IMAGES
-
-            status, blob, name = self.report_bytes(query) if query else (404, "", "")
-            note = None
-            if status == 200 and isinstance(blob, bytes) and len(blob) > REPORT_FILE_MAX:
-                token = IMAGES.set(False)  # 차트를 뺀 판(숫자 표는 그대로)
-                try:
-                    status, blob, name = self.report_bytes(query)
-                finally:
-                    IMAGES.reset(token)
-                note = "결과 크기를 줄이려고 차트 그림을 뺀 판입니다. 같은 숫자는 본문 표에 있습니다."
-            if status == 200 and isinstance(blob, bytes):
-                f = inline(neutralize(name)[0], blob)
-                f.note = note
-                body["data"]["report_file"] = f.model_dump(mode="json")
-            else:
-                body["data"]["report_file"] = None
-                body["meta"]["warnings"].append({"code": "REPORT_FILE_UNAVAILABLE", "message": "이 질문(순위·초안 글 등)에는 보고서 파일을 만들지 않습니다. 공고번호나 주제로 물을 때 만듭니다."})
-            body["meta"]["result_hash"] = result_hash(body["data"])
         return body, 0.0
 
     def hwpx_url(self, tool: str, params: Any) -> str | None:

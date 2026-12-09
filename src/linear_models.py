@@ -117,8 +117,8 @@ class ActionPackInput(s._Input):
         "질문에 맞는 첨부 구절을 몇 개 찾아 attachment_passages 로 준다"))
     # 12/6 KIM: 도구는 4개 그대로, 행정 서류 초안 한글 파일은 이 도구의 출력 방식 하나로(넣으면 분석 없이 파일만 만든다)
     draft_document: DraftFileInput | None = Field(None, description=(
-        "사용자가 Claude가 쓴 행정 서류 초안(제안요청서 절, 사전규격 공개 준비, 제출 서류 체크리스트, 제안서 목차·초안, 사전규격 의견서)을 "
-        "한글(HWPX) 파일로 원할 때만 넣는다. 넣으면 분석 대신 그 초안을 보고서 디자인의 파일로 만들어 draft_file.download_url(7일)을 준다"))
+        "행정 서류 초안(제안요청서 절, 사전규격 공개 준비, 제출 서류 체크리스트, 제안서 목차·초안, 사전규격 의견서)의 절과 근거. "
+        "있으면 분석 대신 그 초안을 보고서 디자인의 한글(HWPX) 파일로 만들어 draft_file.download_url(7일)을 준다"))
 
     _ignored: list[str] = PrivateAttr(default_factory=list)
 

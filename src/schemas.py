@@ -255,7 +255,7 @@ class SearchOpportunitiesInput(_Input):
     max_budget_krw: Krw | None = None
     days_back: int = Field(90, ge=1, le=1100, description="as_of 기준 며칠 전까지 (자료는 2024-01부터, 최대 1100일)")
     limit: int = Field(20, ge=1, le=100)
-    offset: int = Field(0, ge=0, le=10000, description="앞에서 건너뛸 개수. 다음 쪽은 응답의 next_offset 을 넣는다")
+    offset: int = Field(0, ge=0, le=10000, description="앞에서 건너뛸 개수(응답의 next_offset 이 다음 쪽의 시작 값)")
     open_only: bool = Field(False, description="true 면 기준일(as_of)에 아직 마감 전이던 공고만")
     agency: str | None = Field(None, max_length=50, description="기관명 일부로 좁힌다(수요기관·공고기관). 예: 행정안전부, 부산광역시, 청주시")
     region: str | None = Field(None, max_length=20, description="지역으로 좁힌다(기관명 기준, 시·도 약칭 가능). 예: 부산, 경남, 충북. 중앙부처는 지역이 없어 빠진다")

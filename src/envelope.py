@@ -93,7 +93,10 @@ def _meta(
 def success(
     tool: str, output: BaseModel, versions: Versions, warnings: Iterable[s.ToolWarning] = ()
 ) -> dict[str, Any]:
-    data = output.model_dump(mode="json", by_alias=True)
+    from src.injection import guard
+
+    # 12/9 빌더 보안 검수: 외부 글의 역할 표기·지시 문구를 가리고 원문은 quoted_source 로 따로 둔 뒤 해시한다
+    data = guard(output.model_dump(mode="json", by_alias=True))
     meta = _meta(tool, versions, warnings, result_hash(data))
     return s.Envelope(ok=True, data=data, error=None, meta=meta).model_dump(mode="json")
 
@@ -101,5 +104,8 @@ def success(
 def failure(
     tool: str, error: s.ToolError, versions: Versions, warnings: Iterable[s.ToolWarning] = ()
 ) -> dict[str, Any]:
+    from src.injection import neutralize
+
     meta = _meta(tool, versions, warnings, None)
+    error = error.model_copy(update={"message": neutralize(error.message)[0]})
     return s.Envelope(ok=False, data=None, error=error, meta=meta).model_dump(mode="json")

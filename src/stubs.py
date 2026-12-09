@@ -300,7 +300,12 @@ def respond(tool: str, raw: Mapping[str, Any]) -> tuple[dict[str, Any], float]:
     if tool in WARNINGS:
         warnings.append(WARNINGS[tool])
     body = success(tool, HANDLERS[tool](params, ""), VERSIONS, warnings)
-    missing = size - len(canonical(body))
-    if missing > 0:
-        body = success(tool, HANDLERS[tool](params, "x" * missing), VERSIONS, warnings)
+    # 12/9: 채운 글이 quoted_source(300자까지)에도 옮겨질 수 있어 크기가 맞을 때까지 몇 번 다시 잰다
+    pad = 0
+    for _ in range(4):
+        missing = size - len(canonical(body))
+        if missing == 0 or size == 0 or (pad == 0 and missing < 0):
+            break
+        pad = max(pad + missing, 0)
+        body = success(tool, HANDLERS[tool](params, "x" * pad), VERSIONS, warnings)
     return body, delay

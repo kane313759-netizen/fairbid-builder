@@ -155,7 +155,8 @@ def real_backend(env: Mapping[str, str] | None = None) -> Backend:
 
     env = env or {}
     secret, base = env.get("REPORT_SECRET", ""), env.get("PUBLIC_BASE_URL", "")
-    signer = Signer(secret, base) if secret or base else None
+    # 12/9: 빌더는 배포 전 공개 주소를 몰라 PUBLIC_BASE_URL 없이 REPORT_SECRET 만 넣는다. 그때도 켜지고, 요청 주소로 링크를 만든다
+    signer = Signer(secret, base) if secret else None
     tools = RealTools.load(signer=signer)
     return Backend(
         tools.respond,
@@ -366,11 +367,37 @@ def build_app(env: Mapping[str, str]) -> Any:
         host_origin_protection=hosts != ["*"],
         allowed_hosts=None if hosts == ["*"] else (hosts or None),
     )
+    app = RequestBase(app)
     if guard is None:
         return app
     from src.guard import Guard
 
     return Guard(app, **guard)
+
+
+class RequestBase:
+    """요청이 들어온 공개 주소(X-Forwarded-Host/Proto, 없으면 Host 와 접속 방식)를 링크 서명기에 알린다(12/9 빌더 1.3.0)."""
+
+    def __init__(self, app: Any) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Any, receive: Any, send: Any) -> None:
+        if scope.get("type") != "http":
+            await self.app(scope, receive, send)
+            return
+        try:
+            from src.signing import REQUEST_BASE, request_base
+        except ImportError:  # 더미 배포 묶음에는 서명 파일이 없다
+            await self.app(scope, receive, send)
+            return
+        headers = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope.get("headers") or []}
+        base = request_base(headers.get("x-forwarded-host") or headers.get("host"),
+                            headers.get("x-forwarded-proto") or scope.get("scheme"))
+        token = REQUEST_BASE.set(base)
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            REQUEST_BASE.reset(token)
 
 
 def main() -> None:

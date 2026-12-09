@@ -77,6 +77,9 @@ def clean(value: Any) -> tuple[Any, int]:
     if isinstance(value, dict):
         out_d, total = {}, 0
         for k, v in value.items():
+            if k == "data_base64":  # 파일 바이트(base64)는 글이 아니다
+                out_d[k] = v
+                continue
             c, n = clean(v)
             out_d[k] = c
             total += n

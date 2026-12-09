@@ -57,6 +57,9 @@ def with_charts(handler: Any) -> Any:
     return run
 
 
+# 결과에 넣는 보고서 파일의 최대 크기(base64 40KB = 30KB). 넘으면 차트를 뺀다(12/9 빌더 1.5.0)
+REPORT_FILE_MAX = 30 * 1024
+
 class RealTools:
     def __init__(
         self,
@@ -194,13 +197,44 @@ class RealTools:
         if isinstance(result, s.ToolError):
             return failure(tool, result, self.versions, warnings), 0.0
         body = success(tool, result, self.versions, warnings)
-        if url := self.hwpx_url(tool, params):
+        query = self.report_query(tool, params)
+        if query and self.signer is not None and (url := self.signer.url(query)):
             body["meta"]["report_url"] = url
+        # 12/9 빌더 1.5.0: 링크를 열 수 없는 플랫폼을 위해, 요청하면 보고서 파일 자체를 넣는다(결과 해시도 다시 잰다)
+        if getattr(params, "report_file", False) and body["ok"]:
+            from src.draft_file import inline
+            from src.injection import neutralize
+            from src.envelope import result_hash
+
+            from src.hwpx_writer import IMAGES
+
+            status, blob, name = self.report_bytes(query) if query else (404, "", "")
+            note = None
+            if status == 200 and isinstance(blob, bytes) and len(blob) > REPORT_FILE_MAX:
+                token = IMAGES.set(False)  # 차트를 뺀 판(숫자 표는 그대로)
+                try:
+                    status, blob, name = self.report_bytes(query)
+                finally:
+                    IMAGES.reset(token)
+                note = "결과 크기를 줄이려고 차트 그림을 뺀 판입니다. 같은 숫자는 본문 표에 있습니다."
+            if status == 200 and isinstance(blob, bytes):
+                f = inline(neutralize(name)[0], blob)
+                f.note = note
+                body["data"]["report_file"] = f.model_dump(mode="json")
+            else:
+                body["data"]["report_file"] = None
+                body["meta"]["warnings"].append({"code": "REPORT_FILE_UNAVAILABLE", "message": "이 질문(순위·초안 글 등)에는 보고서 파일을 만들지 않습니다. 공고번호나 주제로 물을 때 만듭니다."})
+            body["meta"]["result_hash"] = result_hash(body["data"])
         return body, 0.0
 
     def hwpx_url(self, tool: str, params: Any) -> str | None:
-        """보고서(HWPX) 링크. 공개 공고(번호)나 주제로 물었을 때만, 서명 키가 있을 때만 준다(초안은 링크가 없다)."""
-        if self.signer is None or getattr(self, "linear", None) is None:
+        """보고서(HWPX) 링크. 서명 키와 공개 주소가 있을 때만."""
+        query = self.report_query(tool, params)
+        return self.signer.url(query) if query and self.signer is not None else None
+
+    def report_query(self, tool: str, params: Any) -> dict[str, str] | None:
+        """보고서를 만들 값. 공개 공고(번호)나 주제로 물었을 때만(초안·순위는 없음)."""
+        if getattr(self, "linear", None) is None:
             return None
         query: dict[str, str] = {"format": "hwpx", "v": self.versions.snapshot_id}
         # 17차: 기관 순위(rank_by)에 topic 을 함께 넣으면 순위가 아닌 주제 흐름 보고서 링크를 줬다. 순위 응답에는 보고서를 주지 않는다
@@ -214,7 +248,7 @@ class RealTools:
             query |= {"notice": params.notice_no.strip(), "role": getattr(params, "user_role", None) or "agency"}
         else:
             return None
-        return self.signer.url(query)
+        return query
 
     def draft_url(self, key: str) -> str:
         assert self.signer is not None
@@ -233,13 +267,18 @@ class RealTools:
 
     def hwpx_report(self, query: Mapping[str, str]) -> tuple[int, bytes | str, str]:
         """(HTTP 상태, HWPX 바이트 또는 오류 글, 파일 이름). 같은 링크면 같은 바이트."""
-        from src.hwpx_report import notice_report, topic_report
-        from src.linear_models import ActionPackInput, MarketOutlookInput, SpecPrecedentsInput
 
         if self.signer is None or not self.signer.check(query):
             return 403, "링크가 올바르지 않습니다.", ""
         if query.get("format") == "draft":
             return self.draft_file(query)
+        return self.report_bytes(query)
+
+    def report_bytes(self, query: Mapping[str, str]) -> tuple[int, bytes | str, str]:
+        """서명 검사 없이 보고서 바이트를 만든다(도구 결과에 파일로 넣을 때, 12/9 빌더 1.5.0)."""
+        from src.hwpx_report import notice_report, topic_report
+        from src.linear_models import ActionPackInput, MarketOutlookInput, SpecPrecedentsInput
+
         if query.get("v") != self.versions.snapshot_id:
             return 404, "지금 서버의 자료와 다른 링크입니다.", ""
         if self.linear is None:

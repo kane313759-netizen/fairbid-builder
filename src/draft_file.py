@@ -204,15 +204,27 @@ def checks(data: dict[str, Any], known: Any = None) -> list[str]:
     return out
 
 
+def inline(name: str, blob: bytes) -> Any:
+    """파일 자체를 결과에 넣는 모양(12/9 빌더 1.5.0)."""
+    import base64
+
+    from src.linear_models import InlineFile
+
+    return InlineFile(file_name=name, bytes=len(blob), sha256=hashlib.sha256(blob).hexdigest(),
+                      data_base64=base64.b64encode(blob).decode("ascii"))
+
+
 def make(p: DraftFileInput, store: DraftStore, url: Any, known: Any = None) -> DraftFile:
-    """초안 값을 저장하고 서명된 링크를 준다. url(key) 가 없으면(서명 키 없음) 링크 없이 돌려준다."""
+    """초안 한글 파일 자체(base64)를 돌려준다. 공개 주소가 있는 서버면 7일 링크도 준다(url(key) 가 None 이면 링크 없음)."""
     data, hidden = payload(p)
     data["checks"] = checks(data, known)
-    try:
-        key = store.put(data)
-    except OSError:  # 쓸 수 있는 임시 폴더가 없는 서버: 링크 없이 돌려준다
-        key, url = "", None
-    link = url(key) if url else None
+    link = None
+    if url:
+        try:
+            key = store.put(data)
+            link = url(key)
+        except OSError:  # 쓸 수 있는 임시 폴더가 없는 서버: 링크 없이 돌려준다
+            link = None
     name = file_name(data)
     blanks = sum(len(_BLANK.findall(x["body"])) for x in data["sections"])
     chars = sum(len(x["body"]) for x in data["sections"])
@@ -222,6 +234,9 @@ def make(p: DraftFileInput, store: DraftStore, url: Any, known: Any = None) -> D
     if hidden:
         lines.append(f"연락처·번호 모양 {hidden}자를 〔연락처〕·〔번호〕로 가렸습니다.")
     lines += [f"확인 필요: {c}" for c in data["checks"]]
-    lines.append(f"내려받기(7일): {link}" if link else "이 서버에는 파일 링크를 만드는 설정이 없습니다.")
-    return DraftFile(kind=data["kind"], title=data["title"], download_url=link, file_name=name,
+    blob = render(data)
+    lines.append(f"파일: data.draft_file.file ({name}, {len(blob):,}바이트, base64)")
+    if link:
+        lines.append(f"내려받기(7일): {link}")
+    return DraftFile(kind=data["kind"], title=data["title"], download_url=link, file=inline(name, blob), file_name=name,
                      sections=len(data["sections"]), chars=chars, masked=hidden, display_text="\n".join(lines))

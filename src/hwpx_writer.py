@@ -10,6 +10,7 @@ import io
 import re
 import struct
 import zipfile
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from xml.sax.saxutils import escape
 
@@ -214,6 +215,9 @@ def _lines(text: str, width: int, char_w: int = 900) -> int:
     return max(1, -(-units // max(width, 1)))
 
 
+# False 면 그림(차트)을 넣지 않는다
+IMAGES: ContextVar[bool] = ContextVar("IMAGES", default=True)
+
 @dataclass
 class Document:
     """보고서 한 편. 표지 → 숫자 카드 → 핵심 상자 → 번호 붙은 절(본문·표·그림) 순서로 쌓는다."""
@@ -377,6 +381,8 @@ class Document:
         self.gap()
 
     def image(self, png: bytes, width: int = TEXT_W, caption: str | None = None) -> None:
+        if not IMAGES.get():  # 12/9 빌더 1.5.0: 결과에 넣는 파일이 너무 크면 차트를 뺀 판을 만든다(표는 그대로)
+            return
         self.images.append(png)
         ref = f"image{len(self.images)}"
         pw, ph = png_size(png)
